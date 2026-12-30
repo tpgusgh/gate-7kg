@@ -1,0 +1,25 @@
+import type { Airline, Bag, Over, Size } from "./fit";
+
+const side: Record<Over["side"], string> = { long: "긴 변", middle: "폭", short: "두께", sum: "세 변의 합" };
+
+export const overText = (over: Over[]) => over.map((o) => `${side[o.side]} ${o.cm}cm`).join(", ");
+
+export function headline(size: Size | null, open: boolean): string {
+  if (!size) return "치수를 확인하지 못했어요";
+  if (!size.fits) return open ? "지퍼를 열면 안 들어가요" : "안 들어가요";
+  return size.tight ? "딱 맞게 들어가요" : "들어가요";
+}
+
+export function reason(size: Size | null, wheels: Bag["wheels"]): string {
+  if (!size) return "제조사가 공개한 치수를 찾으면 채워 넣을게요.";
+  if (!size.fits) return `${overText(size.over)} 초과`;
+  if (wheels === "unstated") return "제조사가 바퀴 포함 치수인지 밝히지 않았어요. 바퀴까지 재 보세요.";
+  return size.tight ? "여유가 0cm라 겉주머니가 볼록하면 걸릴 수 있어요." : "규격 안에 들어와요.";
+}
+
+export function ruleText(a: Airline): string {
+  const box = a.box && `${a.box.join("×")}cm`;
+  const sum = a.sum && `세 변의 합 ${a.sum}cm`;
+  const size = box && sum ? `${box} ${a.mode === "any" ? "또는" : "그리고"} ${sum}` : (box ?? sum);
+  return `${size} 이내, ${a.weightKg}kg${a.combined ? " (작은 가방까지 합쳐서)" : ""}`;
+}
