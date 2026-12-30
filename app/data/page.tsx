@@ -18,7 +18,7 @@ export default function DataPage() {
         <p>“검색 사본” 표시는 공식 페이지를 직접 열지 못해 검색엔진에 저장된 같은 페이지의 내용으로 확인했다는 뜻이에요.</p>
         <div className="scroll"><table>
           <thead><tr><th>항공사</th><th>규정</th><th>확인</th></tr></thead>
-          <tbody>{airlines.map((a) => <tr key={a.slug}><td>{a.name}</td><td>{ruleText(a)}{a.note && <><br />{a.note}</>}</td><td><a href={a.source}>공식 안내</a><br />{a.checkedAt}{a.via === "search" && ", 검색 사본"}</td></tr>)}</tbody>
+          <tbody>{airlines.map((a) => <tr key={a.slug}><td>{a.name}</td><td>{ruleText(a)}{a.note && <><br />{a.note}</>}{a.small && <><br />100석 미만 비행기: {a.small.box.join("×")}cm 그리고 세 변의 합 {a.small.sum}cm 이내 (<a href={a.small.source}>공식 안내</a>)</>}</td><td><a href={a.source}>공식 안내</a><br />{a.checkedAt}{a.via === "search" && ", 검색 사본"}</td></tr>)}</tbody>
         </table></div>
       </section>
       <section>

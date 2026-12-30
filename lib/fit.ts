@@ -29,6 +29,8 @@ export type Airline = {
   via: "page" | "search"; // read on the page itself, or in a search engine's copy of it
   checkedAt: string;
   note: string | null;
+  iata: string[]; // flight number prefixes
+  small?: { box: Dims; sum: number; source: string }; // tighter rule on planes under 100 seats
   alias: string;
 };
 
