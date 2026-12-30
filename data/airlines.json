@@ -1,0 +1,130 @@
+[
+  {
+    "slug": "airasia",
+    "name": "에어아시아",
+    "box": [
+      56,
+      36,
+      23
+    ],
+    "sum": null,
+    "mode": "all",
+    "weightKg": 7,
+    "combined": true,
+    "source": "https://newsroom.airasia.com/news/2024/8/8/-",
+    "via": "page",
+    "checkedAt": "2026-12-30",
+    "note": "2024년 8월 공지 기준입니다."
+  },
+  {
+    "slug": "jeju-air",
+    "name": "제주항공",
+    "box": [
+      55,
+      40,
+      20
+    ],
+    "sum": null,
+    "mode": "all",
+    "weightKg": 10,
+    "combined": true,
+    "source": "https://www.jejuair.net/ko/linkService/boardingProcessGuide/cabinBaggage.do",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": null
+  },
+  {
+    "slug": "jin-air",
+    "name": "진에어",
+    "box": [
+      55,
+      40,
+      20
+    ],
+    "sum": 115,
+    "mode": "all",
+    "weightKg": 10,
+    "combined": false,
+    "source": "https://www.jinair.com/ready/carryBaggage?snsLang=ko_KR&ctrCd=KOR",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": "12kg까지 되는 노선도 있습니다."
+  },
+  {
+    "slug": "tway-air",
+    "name": "트리니티항공(옛 티웨이)",
+    "box": [
+      55,
+      40,
+      20
+    ],
+    "sum": 115,
+    "mode": "all",
+    "weightKg": 10,
+    "combined": false,
+    "source": "https://www.twayair.com/app/serviceInfo/contents/1148",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": "이름이 바뀌기 전 티웨이항공 안내 기준입니다."
+  },
+  {
+    "slug": "air-busan",
+    "name": "에어부산",
+    "box": [
+      55,
+      40,
+      20
+    ],
+    "sum": 115,
+    "mode": "all",
+    "weightKg": 10,
+    "combined": false,
+    "source": "https://m.airbusan.com/mc/common/service/baggage/free",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": null
+  },
+  {
+    "slug": "peach",
+    "name": "피치항공",
+    "box": null,
+    "sum": 115,
+    "mode": "all",
+    "weightKg": 7,
+    "combined": true,
+    "source": "https://www.flypeach.com/en/lm/ai/airports/baggage/carry_on_bag",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": null
+  },
+  {
+    "slug": "korean-air",
+    "name": "대한항공",
+    "box": [
+      55,
+      40,
+      20
+    ],
+    "sum": 115,
+    "mode": "any",
+    "weightKg": 10,
+    "combined": true,
+    "source": "https://www.koreanair.com/contents/plan-your-travel/baggage/carry-on-baggage",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": null
+  },
+  {
+    "slug": "asiana",
+    "name": "아시아나항공",
+    "box": null,
+    "sum": 115,
+    "mode": "all",
+    "weightKg": 10,
+    "combined": false,
+    "source": "https://m.flyasiana.com/C/KR/KO/contents/carry-on-baggage",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": null
+  }
+]

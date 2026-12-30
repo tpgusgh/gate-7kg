@@ -1,0 +1,167 @@
+[
+  {
+    "slug": "samsonite-c-lite-55",
+    "name": "C-Lite 55/20 EXP LTD",
+    "brand": "쌤소나이트",
+    "dims": [
+      55,
+      40,
+      20
+    ],
+    "expandedDepth": 23,
+    "weight": 2.1,
+    "wheels": "included",
+    "source": "https://www.samsonite.co.kr/c-lite/spinner-55-20-exp-ltd/ss-141368-1004.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "쌤소나이트-c-lite-55-20-exp-ltd",
+      "쌤소나이트-c-lite-55-20"
+    ]
+  },
+  {
+    "slug": "samsonite-proxis-55",
+    "name": "Proxis 55/20 EXP",
+    "brand": "쌤소나이트",
+    "dims": [
+      55,
+      40,
+      20
+    ],
+    "expandedDepth": 23,
+    "weight": 2.3,
+    "wheels": "included",
+    "source": "https://www.samsonite.co.kr/luggage/proxis-spinner-exp.html?dwvar_proxis-spinner-exp_color=1686&dwvar_proxis-spinner-exp_productSize=55%20cm",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "samsonite-proxis-55-20-exp",
+      "쌤소나이트-proxis-55-20"
+    ]
+  },
+  {
+    "slug": "samsonite-neopod-55",
+    "name": "네오팟 55/20 EXP",
+    "brand": "쌤소나이트",
+    "dims": [
+      55,
+      40,
+      20
+    ],
+    "expandedDepth": 23,
+    "weight": 2.8,
+    "wheels": "included",
+    "source": "https://www.samsonite.co.kr/neopod/sp55-20-exp-sl.-out-pouch/ss-139872-1041.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "쌤소나이트-네오팟"
+    ]
+  },
+  {
+    "slug": "samsonite-minter-55",
+    "name": "민터 55/20",
+    "brand": "쌤소나이트",
+    "dims": [
+      55,
+      38,
+      22
+    ],
+    "expandedDepth": null,
+    "weight": 3.3,
+    "wheels": "included",
+    "source": "https://www.samsonite.co.kr/minter/spinner-55-20/ss-134532-B051.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "쌤소나이트-민터"
+    ]
+  },
+  {
+    "slug": "samsonite-pro-dlx-55",
+    "name": "프로디럭스 5 55/20 EXP",
+    "brand": "쌤소나이트",
+    "dims": [
+      55,
+      40,
+      23
+    ],
+    "expandedDepth": 28,
+    "weight": 3.2,
+    "wheels": "included",
+    "source": "https://www.samsonite.co.kr/samsonite/pro-dlx-5/spinner-55/20-exp/ss-106371-1041.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "쌤소나이트-프로디럭스"
+    ]
+  },
+  {
+    "slug": "samsonite-upscape-55",
+    "name": "업스케이프 55/20 EXP 이지 액세스",
+    "brand": "쌤소나이트",
+    "dims": [
+      55,
+      40,
+      23
+    ],
+    "expandedDepth": 26,
+    "weight": 2.6,
+    "wheels": "included",
+    "source": "https://www.samsonite.co.kr/upscape/sp.55-20-exp-easy-access/ss-150700-1041.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "쌤소나이트-업스케이프-samsonite-upscape"
+    ]
+  },
+  {
+    "slug": "tumi-alpha-dual-access",
+    "name": "알파 듀얼 액세스 캐리온",
+    "brand": "투미",
+    "dims": [
+      55,
+      35.5,
+      23
+    ],
+    "expandedDepth": 28,
+    "weight": 4.262,
+    "wheels": "unstated",
+    "source": "https://www.tumi.co.kr/tumi/tumi-alpha/dual-access-expandable-carry-on/tu-159002-1596.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "투미-alpha-듀얼-액세스형"
+    ]
+  },
+  {
+    "slug": "american-tourister-rockford-55",
+    "name": "락포드 55/20 TSA",
+    "brand": "아메리칸투어리스터",
+    "dims": [
+      55,
+      34.5,
+      25.5
+    ],
+    "expandedDepth": null,
+    "weight": 2.7,
+    "wheels": "unstated",
+    "source": "https://www.americantourister.co.kr/rockford/spinner-55-tsa/at-90933-1041.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "아메리칸투어리스터-rockford-sp-55-캐리어",
+      "아메리칸투어리스터-rockford-sp"
+    ]
+  },
+  {
+    "slug": "american-tourister-argyle-55",
+    "name": "아가일 55/20 TSA V3",
+    "brand": "아메리칸투어리스터",
+    "dims": [
+      55,
+      35,
+      25
+    ],
+    "expandedDepth": null,
+    "weight": 2.8,
+    "wheels": "unstated",
+    "source": "https://www.americantourister.co.kr/argyle/spinner-55-20-tsa-v3/at-161705-8017.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "아메리칸투어리스터-argyle"
+    ]
+  }
+]
