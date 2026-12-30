@@ -51,6 +51,7 @@ export function Picker({ kind, airline, bag }: { kind: "airline" | "bag"; airlin
         </header>
         <div className="found">
           <p aria-live="polite" className="note">{count ? `${count}개` : `“${query.trim()}”은 아직 없어요. 다른 이름이나 브랜드로 찾아보세요.`}</p>
+          {!plane && <Link className="own" href={`/${airline.slug}/my-bag`} scroll={false} prefetch={false} onClick={() => dialog.current?.close()}>내 캐리어 치수 직접 넣기</Link>}
           {groups.map((g) => g.rows.length > 0 && <section key={g.name} style={{ padding: 0 }}><h3>{g.name}</h3><ul className="rows">{g.rows}</ul></section>)}
         </div>
       </dialog>

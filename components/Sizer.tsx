@@ -9,7 +9,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { BELT, BIN, buildCutscene, captionAt, FLOOR, GATE, LOADER, sample, SLOPE, type Cutscene } from "@/lib/cutscene";
 import type { Bag, Dims, Over } from "@/lib/fit";
 
-type Props = { shape: Bag["shape"]; dims: Dims; box: Dims | null; over: Over[]; sumLimit: number | null; play: number; onReady: () => void; onCaption: (text: string | null) => void };
+type Props = { shape: Bag["shape"]; dims: Dims; box: Dims | null; over: Over[]; sumLimit: number | null; play: number; flight: string | null; seats: 2 | 3; onReady: () => void; onCaption: (text: string | null) => void };
 type Target = { size: THREE.Vector3; y: number; aim: number; far: number };
 
 const TUBE = 1.4;
@@ -50,7 +50,7 @@ function sign(text: string, color: string, ink: string) {
 }
 
 // The gate on the right and the checked-baggage belt on the left. Only shown during the cutscene.
-function buildAirport() {
+function buildAirport(gate: string) {
   const group = new THREE.Group();
   const dark = new THREE.MeshStandardMaterial({ color: 0x14181a, roughness: 0.7 });
   const steel = new THREE.MeshStandardMaterial({ color: 0x8b9698, metalness: 0.9, roughness: 0.35 });
@@ -68,7 +68,7 @@ function buildAirport() {
     label.position.set(x, 117, z + 4.2);
     group.add(label);
   };
-  portal(GATE[0], GATE[2], 58, sign("탑승구", "#ffc814", "#14181a"));
+  portal(GATE[0], GATE[2], 58, sign(gate, "#ffc814", "#14181a"));
   portal(BELT[0], GATE[2], 58, sign("부치는 짐", "#b3200f", "#ffffff"));
   add(dark, [52, 3, 170], BELT[0], BELT[1] - 1.5, -40);
   for (const s of [-1, 1]) add(steel, [3, 9, 170], BELT[0] + s * 27.5, BELT[1] - 2, -40);
@@ -77,8 +77,8 @@ function buildAirport() {
   return group;
 }
 
-// A slice of the cabin seen from the aisle: two rows of seats, windows and the overhead bins.
-function buildCabin() {
+// A slice of the cabin seen from the aisle: rows of two or three seats, windows and the overhead bins.
+function buildCabin(seats: 2 | 3) {
   const group = new THREE.Group();
   const mat = (color: number, roughness = 0.75) => new THREE.MeshStandardMaterial({ color, roughness });
   const shell = mat(0xf6f7f6), seat = mat(0x5d6a6d, 0.9), cover = mat(0xffc814, 0.9), dark = mat(0x2a3133), glass = new THREE.MeshBasicMaterial({ color: 0xa9cfe6 });
@@ -95,7 +95,7 @@ function buildCabin() {
     add(dark, [28, 38, 20], [x, 104, wall - 5], 9.5);
     add(glass, [23, 33, 20], [x, 104, wall - 4.4], 9.5);
   }
-  for (const x of [-92, -8, 76]) for (const z of [-62, -104]) {
+  for (const x of [-92, -8, 76]) for (const z of seats === 3 ? [-50, -90, -130] : [-62, -104]) {
     add(seat, [48, 13, 38], [x, 42, z], 4);
     add(seat, [13, 72, 38], [x + 25, 76, z], 5).rotation.z = -0.12;
     add(cover, [15, 18, 32], [x + 28.5, 103, z], 4).rotation.z = -0.12;
@@ -251,8 +251,9 @@ export default function Sizer(props: Props) {
       bag.scale.set(size.x / natural.x, size.y / natural.y, size.z / natural.z);
       bag.position.y = y;
     };
-    const airport = buildAirport();
-    const cabin = buildCabin();
+    let airport = buildAirport("탑승구");
+    let cabin = buildCabin(3);
+    let built = "null|3";
     const hold = buildHold();
     scene.add(airport, cabin.group, hold);
     // The scenes are wider than the sizer, so the shadow area grows while one plays.
@@ -307,7 +308,17 @@ export default function Sizer(props: Props) {
       const now = latest.current;
       if (still || !bag) return;
       cancelAnimationFrame(raf);
+      const wanted = `${now.flight}|${now.seats}`;
+      if (wanted !== built) {
+        scene.remove(airport, cabin.group);
+        free(airport); free(cabin.group);
+        airport = buildAirport(now.flight ?? "탑승구");
+        cabin = buildCabin(now.seats);
+        scene.add(airport, cabin.group);
+        built = wanted;
+      }
       cut = buildCutscene(now.dims, now.box, now.over, now.sumLimit);
+      if (now.flight) cut.captions[0][1] = `${now.flight} ${cut.captions[0][1]}`;
       size.copy(target.size);
       place();
       airport.visible = true;

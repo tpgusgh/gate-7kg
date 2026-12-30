@@ -21,7 +21,12 @@ export const siteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");
 
-export const fullName = (b: Bag) => `${b.brand} ${b.name}`;
+export const fullName = (b: Bag) => `${b.brand} ${b.name}`.trim();
+// The visitor's own suitcase. These are only the numbers the form starts with.
+export const myBag: Bag = {
+  slug: "my-bag", name: "내 캐리어", brand: "", dims: [55, 40, 20], expandedDepth: null, weight: 3,
+  wheels: "included", shape: "hardshell", source: "", checkedAt: "", genrank: [], alias: "",
+};
 export const recommended = bags.filter((b) => (genrank.products[b.slug]?.mentions ?? 0) > 0);
 
 const order: Record<Result["verdict"], number> = { fits: 0, "closed-only": 0, unknown: 1, "too-big": 2 };

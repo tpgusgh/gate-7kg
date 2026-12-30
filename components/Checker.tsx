@@ -1,10 +1,14 @@
 "use client";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { checkSize, judge, type Airline, type Bag, type Dims } from "@/lib/fit";
 import { packing } from "@/lib/packing";
 import { headline, reason, ruleText } from "@/lib/words";
+import { loadFlight, planeRule, type Trip } from "@/lib/flight";
 import { Flat } from "./Flat";
+import { FlightBox } from "./FlightBox";
+import { MyBag } from "./MyBag";
 import { Picker } from "./Picker";
 
 const Sizer = dynamic(() => import("./Sizer"), { ssr: false });
@@ -13,7 +17,12 @@ const KEY = "gate-7kg-packing";
 const SEEN = "gate-7kg-seen";
 const kg = (n: number) => `${n.toFixed(1)}kg`;
 
-export function Checker({ airline, bag }: { airline: Airline; bag: Bag }) {
+export function Checker({ airline: listed, bag: chosen }: { airline: Airline; bag: Bag }) {
+  const mine = chosen.slug === "my-bag";
+  const [bag, setBag] = useState(chosen);
+  const [trip, setTrip] = useState<Trip | null>(null);
+  const flight = trip?.flights[trip.at];
+  const airline = planeRule(listed, trip?.kind ?? null);
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState<Bag["shape"] | null>(null);
   const ready = loaded === bag.shape;
@@ -32,6 +41,11 @@ export function Checker({ airline, bag }: { airline: Airline; bag: Bag }) {
     } catch {} // Private mode or damaged value: start with an empty bag.
   }, []);
 
+  useEffect(() => {
+    const saved = loadFlight();
+    if (saved?.flights[saved.at].airline === listed.slug) setTrip(saved);
+  }, [listed.slug]);
+
   // Explain the check once per visit; after that it is a button.
   useEffect(() => {
     try {
@@ -40,6 +54,11 @@ export function Checker({ airline, bag }: { airline: Airline; bag: Bag }) {
     } catch {}
     setPlay(1);
   }, []);
+
+  // Coming from a flight number: the panel above is tall, so bring the scene into view.
+  useEffect(() => {
+    if (play && trip) stage.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [play]);
 
   const change = (id: string, part: { kg?: number; count?: number }) => {
     const next = items.map((i) => (i.id === id ? { ...i, ...part } : i));
@@ -62,16 +81,18 @@ export function Checker({ airline, bag }: { airline: Airline; bag: Bag }) {
 
   return (
     <>
+      <FlightBox airline={listed} bag={bag} trip={trip} onTrip={setTrip} onPlay={() => setPlay(Date.now())} />
       <div className="pick">
         <Picker kind="airline" airline={airline} bag={bag} />
         <Picker kind="bag" airline={airline} bag={bag} />
       </div>
+      {mine && <MyBag bag={bag} onChange={setBag} />}
       <div className="check">
         <div className="stage" ref={stage}>
           {dims && (
             <>
               <div style={{ opacity: ready ? 0 : 1 }}><Flat dims={dims} box={box} /></div>
-              <Sizer key={bag.shape} shape={bag.shape} dims={dims} box={box} over={size?.over ?? []} sumLimit={airline.sum} play={play} onCaption={(text) => { setCaption(text); if (!text) setPlay(0); }} onReady={() => setLoaded(bag.shape)} />
+              <Sizer key={bag.shape} shape={bag.shape} dims={dims} box={box} over={size?.over ?? []} sumLimit={airline.sum} play={play} flight={flight?.code ?? null} seats={trip?.kind === "small" ? 2 : 3} onCaption={(text) => { setCaption(text); if (!text) setPlay(0); }} onReady={() => setLoaded(bag.shape)} />
               {caption && (
                 <div className="caption">
                   <span aria-hidden="true">{caption}</span>
@@ -103,6 +124,7 @@ export function Checker({ airline, bag }: { airline: Airline; bag: Bag }) {
             <dt>허용</dt><dd>{ruleText(airline)}</dd>
           </dl>
           {airline.note && <p className="note">{airline.note}</p>}
+          {!mine && <p className="note">목록에 없는 가방이면 <Link href={`/${airline.slug}/my-bag`} scroll={false}>치수를 직접 넣어 보세요</Link>.</p>}
           {bag.note && <p className="note">{bag.note}</p>}
         </div>
       </div>

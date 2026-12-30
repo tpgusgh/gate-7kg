@@ -15,7 +15,14 @@
     "via": "page",
     "checkedAt": "2026-12-30",
     "note": "2024년 8월 공지 기준입니다.",
-    "alias": "airasia air asia 에어 아시아 ak d7"
+    "alias": "airasia air asia 에어 아시아 ak d7",
+    "iata": [
+      "AK",
+      "D7",
+      "FD",
+      "QZ",
+      "Z2"
+    ]
   },
   {
     "slug": "jeju-air",
@@ -33,7 +40,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": null,
-    "alias": "jeju air 제주에어 7c"
+    "alias": "jeju air 제주에어 7c",
+    "iata": [
+      "7C"
+    ]
   },
   {
     "slug": "jin-air",
@@ -51,7 +61,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": "12kg까지 되는 노선도 있습니다.",
-    "alias": "jin air lj"
+    "alias": "jin air lj",
+    "iata": [
+      "LJ"
+    ]
   },
   {
     "slug": "tway-air",
@@ -69,7 +82,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": "이름이 바뀌기 전 티웨이항공 안내 기준입니다.",
-    "alias": "tway air 티웨이항공 tway trinity tw"
+    "alias": "tway air 티웨이항공 tway trinity tw",
+    "iata": [
+      "TW"
+    ]
   },
   {
     "slug": "air-busan",
@@ -87,7 +103,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": null,
-    "alias": "air busan bx"
+    "alias": "air busan bx",
+    "iata": [
+      "BX"
+    ]
   },
   {
     "slug": "peach",
@@ -101,7 +120,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": null,
-    "alias": "peach 피치 peach aviation mm"
+    "alias": "peach 피치 peach aviation mm",
+    "iata": [
+      "MM"
+    ]
   },
   {
     "slug": "korean-air",
@@ -119,7 +141,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": null,
-    "alias": "korean air ke 칼"
+    "alias": "korean air ke 칼",
+    "iata": [
+      "KE"
+    ]
   },
   {
     "slug": "asiana",
@@ -133,7 +158,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": null,
-    "alias": "asiana 아시아나 oz"
+    "alias": "asiana 아시아나 oz",
+    "iata": [
+      "OZ"
+    ]
   },
   {
     "slug": "parata-air",
@@ -151,7 +179,10 @@
     "via": "page",
     "checkedAt": "2026-12-30",
     "note": null,
-    "alias": "parata air we 플라이강원"
+    "alias": "parata air we 플라이강원",
+    "iata": [
+      "WE"
+    ]
   },
   {
     "slug": "eastar-jet",
@@ -169,7 +200,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": "무게 10kg은 국내선 운송약관 기준입니다.",
-    "alias": "eastar jet 이스타젯 ze"
+    "alias": "eastar jet 이스타젯 ze",
+    "iata": [
+      "ZE"
+    ]
   },
   {
     "slug": "air-premia",
@@ -187,7 +221,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": null,
-    "alias": "air premia yp"
+    "alias": "air premia yp",
+    "iata": [
+      "YP"
+    ]
   },
   {
     "slug": "vietjet-air",
@@ -205,7 +242,11 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": "2024년 1월 공지 기준입니다.",
-    "alias": "vietjet air 비엣젯 비엣제트 vj"
+    "alias": "vietjet air 비엣젯 비엣제트 vj",
+    "iata": [
+      "VJ",
+      "VZ"
+    ]
   },
   {
     "slug": "vietnam-airlines",
@@ -223,7 +264,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": "2025년 5월 5일 이후 발권한 이코노미 기준입니다.",
-    "alias": "vietnam airlines 베트남에어 vn"
+    "alias": "vietnam airlines 베트남에어 vn",
+    "iata": [
+      "VN"
+    ]
   },
   {
     "slug": "scoot",
@@ -241,7 +285,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": null,
-    "alias": "scoot 스쿠트 tr"
+    "alias": "scoot 스쿠트 tr",
+    "iata": [
+      "TR"
+    ]
   },
   {
     "slug": "singapore-airlines",
@@ -255,7 +302,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": null,
-    "alias": "singapore airlines 싱가폴항공 sq"
+    "alias": "singapore airlines 싱가폴항공 sq",
+    "iata": [
+      "SQ"
+    ]
   },
   {
     "slug": "cathay-pacific",
@@ -273,7 +323,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": null,
-    "alias": "cathay pacific 캐세이퍼시픽 케세이퍼시픽 cx"
+    "alias": "cathay pacific 캐세이퍼시픽 케세이퍼시픽 cx",
+    "iata": [
+      "CX"
+    ]
   },
   {
     "slug": "hk-express",
@@ -291,7 +344,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": "기내 가방이 포함된 운임 기준입니다.",
-    "alias": "hk express 홍콩 익스프레스 hong kong uo"
+    "alias": "hk express 홍콩 익스프레스 hong kong uo",
+    "iata": [
+      "UO"
+    ]
   },
   {
     "slug": "thai-airways",
@@ -309,7 +365,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": null,
-    "alias": "thai airways 타이 태국항공 tg"
+    "alias": "thai airways 타이 태국항공 tg",
+    "iata": [
+      "TG"
+    ]
   },
   {
     "slug": "eva-air",
@@ -327,7 +386,10 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": null,
-    "alias": "eva air 에바 br"
+    "alias": "eva air 에바 br",
+    "iata": [
+      "BR"
+    ]
   },
   {
     "slug": "ana",
@@ -344,8 +406,20 @@
     "source": "https://www.ana.co.jp/en/jp/guide/boarding-procedures/baggage/international/carry-rule/",
     "via": "search",
     "checkedAt": "2026-12-30",
-    "note": "100석 미만 비행기는 더 작아야 합니다.",
-    "alias": "ana 아나항공 all nippon nh"
+    "note": null,
+    "alias": "ana 아나항공 all nippon nh",
+    "iata": [
+      "NH"
+    ],
+    "small": {
+      "box": [
+        45,
+        35,
+        20
+      ],
+      "sum": 100,
+      "source": "https://www.ana.co.jp/en/jp/guide/boarding-procedures/baggage/domestic/carry-rule/"
+    }
   },
   {
     "slug": "japan-airlines",
@@ -362,8 +436,20 @@
     "source": "https://www.jal.co.jp/jp/en/inter/baggage/inflight/",
     "via": "search",
     "checkedAt": "2026-12-30",
-    "note": "100석 미만 비행기는 더 작아야 합니다.",
-    "alias": "japan airlines 잘 jal jl"
+    "note": null,
+    "alias": "japan airlines 잘 jal jl",
+    "iata": [
+      "JL"
+    ],
+    "small": {
+      "box": [
+        45,
+        35,
+        20
+      ],
+      "sum": 100,
+      "source": "https://www.jal.co.jp/jp/en/dom/baggage/inflight/"
+    }
   },
   {
     "slug": "zipair",
@@ -381,6 +467,9 @@
     "via": "search",
     "checkedAt": "2026-12-30",
     "note": "공식 페이지마다 크기가 조금 달라 수하물 안내 페이지를 따랐습니다.",
-    "alias": "zipair zip air 짚에어 zg"
+    "alias": "zipair zip air 짚에어 zg",
+    "iata": [
+      "ZG"
+    ]
   }
 ]
