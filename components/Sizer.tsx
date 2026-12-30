@@ -5,13 +5,13 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import type { Bag, Dims } from "@/lib/fit";
+import { BELT, buildCutscene, captionAt, FLOOR, GATE, sample, type Cutscene } from "@/lib/cutscene";
+import type { Bag, Dims, Over } from "@/lib/fit";
 
-type Props = { shape: Bag["shape"]; dims: Dims; box: Dims | null; onReady: () => void };
+type Props = { shape: Bag["shape"]; dims: Dims; box: Dims | null; over: Over[]; sumLimit: number | null; play: number; onReady: () => void; onCaption: (text: string | null) => void };
 type Target = { size: THREE.Vector3; y: number; aim: number; far: number };
 
 const TUBE = 1.4;
-const FLOOR = 5; // the sizer stands on short legs
 const sorted = (d: Dims) => [...d].sort((a, b) => b - a) as Dims;
 
 // Sizes in cm. Inner faces of the tubes sit exactly on the airline's limit.
@@ -35,6 +35,47 @@ function buildFrame(box: Dims) {
   return group;
 }
 
+function sign(text: string, color: string, ink: string) {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 144;
+  const g = c.getContext("2d")!;
+  g.fillStyle = color; g.fillRect(0, 0, 512, 144);
+  g.fillStyle = ink; g.textAlign = "center"; g.textBaseline = "middle";
+  g.font = `700 78px ${getComputedStyle(document.body).fontFamily}`;
+  g.fillText(text, 256, 78);
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.Mesh(new THREE.PlaneGeometry(64, 18), new THREE.MeshBasicMaterial({ map, toneMapped: false }));
+}
+
+// The gate on the right and the checked-baggage belt on the left. Only shown during the cutscene.
+function buildAirport() {
+  const group = new THREE.Group();
+  const dark = new THREE.MeshStandardMaterial({ color: 0x14181a, roughness: 0.7 });
+  const steel = new THREE.MeshStandardMaterial({ color: 0x8b9698, metalness: 0.9, roughness: 0.35 });
+  const wall = new THREE.MeshStandardMaterial({ color: 0xf6f7f6, roughness: 0.9 });
+  const add = (m: THREE.Material, s: [number, number, number], x: number, y: number, z: number) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(...s), m);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+  };
+  const portal = (x: number, z: number, hole: number, label: THREE.Mesh) => {
+    for (const s of [-1, 1]) add(wall, [12, 104, 8], x + s * (hole / 2 + 6), 52, z);
+    add(wall, [hole + 24, 26, 8], x, 117, z);
+    add(dark, [hole, 104, 1], x, 52, z - 40);
+    label.position.set(x, 117, z + 4.2);
+    group.add(label);
+  };
+  portal(GATE[0], GATE[2], 58, sign("탑승구", "#ffc814", "#14181a"));
+  portal(BELT[0], GATE[2], 58, sign("부치는 짐", "#b3200f", "#ffffff"));
+  add(dark, [52, 3, 170], BELT[0], BELT[1] - 1.5, -40);
+  for (const s of [-1, 1]) add(steel, [3, 9, 170], BELT[0] + s * 27.5, BELT[1] - 2, -40);
+  for (const z of [36, -20]) for (const s of [-1, 1]) add(steel, [3, BELT[1] - 6, 3], BELT[0] + s * 24, (BELT[1] - 6) / 2, z);
+  group.visible = false;
+  return group;
+}
+
 // Too wide or too deep: the bag rests on the rim. Otherwise it goes down to the base.
 function targetFor(dims: Dims, box: Dims | null): Target {
   const [h, w, d] = sorted(dims);
@@ -43,11 +84,14 @@ function targetFor(dims: Dims, box: Dims | null): Target {
   return { size: new THREE.Vector3(w, h, d), y: !lim ? 0 : jammed ? FLOOR + lim[0] : FLOOR, aim: jammed ? 57 : 28, far: jammed ? 300 : 205 };
 }
 
-export default function Sizer({ shape, dims, box, onReady }: Props) {
+export default function Sizer(props: Props) {
+  const { shape, dims, box, play } = props;
   const host = useRef<HTMLDivElement>(null);
   const update = useRef<((dims: Dims, box: Dims | null) => void) | null>(null);
-  const latest = useRef({ dims, box, onReady });
-  latest.current = { dims, box, onReady };
+  const stop = useRef<(() => void) | null>(null);
+  const start = useRef<(() => void) | null>(null);
+  const latest = useRef(props);
+  latest.current = props;
 
   useEffect(() => {
     const el = host.current!;
@@ -114,6 +158,54 @@ export default function Sizer({ shape, dims, box, onReady }: Props) {
       bag.scale.set(size.x / natural.x, size.y / natural.y, size.z / natural.z);
       bag.position.y = y;
     };
+    const airport = buildAirport();
+    scene.add(airport);
+    let cut: Cutscene | null = null, cutAt = 0, said = "";
+    const home = new THREE.Vector3(150, 71, 250); // resting view direction
+
+    const endCut = () => {
+      if (!cut) return;
+      cut = null;
+      said = "";
+      airport.visible = false;
+      controls.enabled = true;
+      latest.current.onCaption(null);
+      bag?.position.set(0, target.y, 0);
+      y = target.y;
+      speed = 0;
+      size.copy(target.size);
+      controls.target.set(0, target.aim, 0);
+      camera.position.copy(controls.target).add(home.clone().setLength(target.far));
+      controls.update();
+      place();
+      draw();
+    };
+    const cutStep = (now: number) => {
+      if (!cut || !bag) return;
+      const t = (now - cutAt) / 1000;
+      if (t >= cut.length) { raf = 0; return endCut(); }
+      bag.position.set(...sample(cut.bag, t));
+      camera.position.set(...sample(cut.camera, t));
+      const [ax, ay, az] = sample(cut.aim, t);
+      camera.lookAt(ax, ay - 15, az); // leaves room for the caption at the bottom
+      const text = captionAt(cut, t);
+      if (text !== said) latest.current.onCaption((said = text));
+      draw();
+      raf = requestAnimationFrame(cutStep);
+    };
+    const startCut = () => {
+      const now = latest.current;
+      if (still || !bag) return;
+      cancelAnimationFrame(raf);
+      cut = buildCutscene(now.dims, now.box, now.over, now.sumLimit);
+      size.copy(target.size);
+      place();
+      airport.visible = true;
+      controls.enabled = false;
+      cutAt = performance.now();
+      raf = requestAnimationFrame(cutStep);
+    };
+
     const step = (now: number) => {
       const dt = Math.min(0.032, (now - last) / 1000 || 0.016);
       last = now;
@@ -129,6 +221,7 @@ export default function Sizer({ shape, dims, box, onReady }: Props) {
     };
 
     const set = (nextDims: Dims, nextBox: Dims | null) => {
+      if (cut) { cancelAnimationFrame(raf); raf = 0; endCut(); }
       const key = String(nextBox);
       const newFrame = key !== frameKey;
       if (newFrame) {
@@ -184,11 +277,16 @@ export default function Sizer({ shape, dims, box, onReady }: Props) {
       frameKey = "none";
       set(latest.current.dims, latest.current.box);
       update.current = set;
+      start.current = startCut;
+      stop.current = () => { cancelAnimationFrame(raf); raf = 0; endCut(); };
+      if (latest.current.play > 0) startCut();
     }, undefined, () => {}); // Model failed to load: the flat drawing stays.
 
     return () => {
       alive = false;
-      update.current = null;
+      update.current = start.current = stop.current = null;
+      latest.current.onCaption(null);
+      free(airport);
       cancelAnimationFrame(raf);
       watch.disconnect();
       controls.dispose();
@@ -203,6 +301,9 @@ export default function Sizer({ shape, dims, box, onReady }: Props) {
 
   const key = `${dims}|${box}`;
   useEffect(() => { update.current?.(latest.current.dims, latest.current.box); }, [key]);
+
+  // play counts up for each viewing; 0 means skipped or not wanted.
+  useEffect(() => { play > 0 ? start.current?.() : stop.current?.(); }, [play]);
 
   return <div ref={host} style={{ position: "absolute", inset: 0 }} aria-hidden="true" />;
 }

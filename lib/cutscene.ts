@@ -1,0 +1,66 @@
+import type { Dims, Over } from "./fit";
+
+export type Vec = [number, number, number];
+type Ease = "smooth" | "fall";
+type Key = [at: number, value: Vec, ease?: Ease];
+export type Cutscene = { length: number; bag: Key[]; camera: Key[]; aim: Key[]; captions: [at: number, text: string][] };
+
+// Where things stand, in cm. The sizer is at 0,0.
+export const FLOOR = 5; // the sizer's base above the ground
+export const BELT: Vec = [-112, 26, 0];
+export const GATE: Vec = [112, 0, -45];
+
+export const subject: Record<Over["side"], string> = { long: "길이가", middle: "폭이", short: "두께가", sum: "세 변의 합이" };
+
+export function buildCutscene(dims: Dims, box: Dims | null, over: Over[], sumLimit: number | null): Cutscene {
+  const fits = over.length === 0;
+  const [h, w, d] = [...dims].sort((a, b) => b - a);
+  const lim = box && [...box].sort((a, b) => b - a);
+  const jammed = !!lim && (w > lim[1] || d > lim[2]);
+  const rest = lim ? (jammed ? FLOOR + lim[0] : FLOOR) : 0;
+  const above = lim ? FLOOR + lim[0] + 14 : 0;
+  const total = Math.round((h + w + d) * 10) / 10;
+
+  const from = lim ? -150 : -12; // without a sizer the bag is the only thing to look at
+  const bag: Key[] = [[0, [from, 0, 62]], [1.5, [from, 0, 62]], [2.9, [0, 0, 62]], [3.3, [0, 0, 62]]];
+  if (lim) {
+    bag.push([4.1, [0, above, 34]], [4.6, [0, above, 0]], [jammed ? 4.85 : 5.2, [0, rest, 0], "fall"]);
+    if (jammed) bag.push([4.97, [0, rest + 2.5, 0]], [5.1, [0, rest, 0], "fall"]);
+  }
+  bag.push([6.9, [0, rest, lim ? 0 : 62]]);
+  if (fits) {
+    if (lim) bag.push([7.5, [0, above, 0]], [8.1, [46, 0, 40]]);
+    bag.push([9.6, [GATE[0], 0, GATE[2] - 30]]);
+  } else {
+    bag.push([7.5, [-40, Math.max(above, 60), 10]], [8.1, [BELT[0], BELT[1], 10]], [9.6, [BELT[0], BELT[1], -90]]);
+  }
+
+  const side = fits ? 1 : -1;
+  return {
+    length: 10.2,
+    bag,
+    camera: [[0, [95, 82, 215]], [1.3, [85, 88, 235]], [2.8, [40, 105, 330]], [6.9, [70, 105, 305]], [8, [side * 45, 110, 400]], [10.2, [side * 60, 110, 385]]],
+    aim: [[0, [0, 32, 0]], [1.3, [0, 34, 0]], [2.8, [0, 50, 10]], [6.9, [0, jammed ? 56 : 44, 0]], [8, [side * 62, 48, -10]], [10.2, [side * 78, 44, -20]]],
+    captions: [
+      [0, lim ? "탑승구 앞에는 가방 크기를 재는 틀이 있어요" : "탑승구 앞에서 가방 크기를 재요"],
+      [2.2, lim ? "가방이 이 틀에 들어가야 들고 탈 수 있어요" : "이 항공사는 세 변의 길이를 더해서 재요"],
+      [5, !lim ? `합치면 ${total}cm, 기준은 ${sumLimit}cm예요` : fits ? "틀 안에 들어갔어요" : `${subject[over[0].side]} ${over[0].cm}cm 커서 걸렸어요`],
+      [7.1, fits ? "그대로 들고 타면 돼요" : "들고 못 타요. 위탁 수하물로 부쳐야 해요"],
+    ],
+  };
+}
+
+export function sample(keys: Key[], t: number): Vec {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    const [at, to, ease = "smooth"] = keys[i];
+    if (t > at) continue;
+    const [from, start] = keys[i - 1];
+    const k = (t - from) / (at - from);
+    const e = ease === "fall" ? k * k : k * k * (3 - 2 * k);
+    return start.map((v, j) => v + (to[j] - v) * e) as Vec;
+  }
+  return keys[keys.length - 1][1];
+}
+
+export const captionAt = (c: Cutscene, t: number) => (c.captions.findLast(([at]) => t >= at) ?? c.captions[0])[1];
