@@ -8,6 +8,7 @@ export type Bag = {
   expandedDepth: number | null;
   weight: number | null; // empty, kg
   wheels: "included" | "unstated";
+  shape: "hardshell" | "softside" | "frontopen"; // public/models/<shape>.glb
   source: string;
   checkedAt: string;
   genrank: string[]; // GenRank entity slugs that mean this product

@@ -16,7 +16,8 @@ const kg = (n: number) => `${n.toFixed(1)}kg`;
 export function Checker({ airline, bag, airlines, bags }: { airline: Airline; bag: Bag; airlines: Option[]; bags: Option[] }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [loaded, setLoaded] = useState<Bag["shape"] | null>(null);
+  const ready = loaded === bag.shape;
   const [items, setItems] = useState(() => packing.map((p) => ({ ...p, count: 0 })));
 
   useEffect(() => {
@@ -67,7 +68,7 @@ export function Checker({ airline, bag, airlines, bags }: { airline: Airline; ba
           {dims && (
             <>
               <div style={{ opacity: ready ? 0 : 1 }}><Flat dims={dims} box={box} /></div>
-              <Sizer dims={dims} box={box} onReady={() => setReady(true)} />
+              <Sizer key={bag.shape} shape={bag.shape} dims={dims} box={box} onReady={() => setLoaded(bag.shape)} />
               <small>{!box && "세 변의 합으로만 재는 규정이라 틀이 없어요. "}모양은 예시, 크기는 실제 치수예요.{ready && " 돌려 볼 수 있어요."}</small>
             </>
           )}

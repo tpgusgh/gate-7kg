@@ -16,7 +16,8 @@
     "genrank": [
       "쌤소나이트-c-lite-55-20-exp-ltd",
       "쌤소나이트-c-lite-55-20"
-    ]
+    ],
+    "shape": "hardshell"
   },
   {
     "slug": "samsonite-proxis-55",
@@ -35,7 +36,8 @@
     "genrank": [
       "samsonite-proxis-55-20-exp",
       "쌤소나이트-proxis-55-20"
-    ]
+    ],
+    "shape": "hardshell"
   },
   {
     "slug": "samsonite-neopod-55",
@@ -53,7 +55,8 @@
     "checkedAt": "2026-12-30",
     "genrank": [
       "쌤소나이트-네오팟"
-    ]
+    ],
+    "shape": "frontopen"
   },
   {
     "slug": "samsonite-minter-55",
@@ -71,7 +74,8 @@
     "checkedAt": "2026-12-30",
     "genrank": [
       "쌤소나이트-민터"
-    ]
+    ],
+    "shape": "hardshell"
   },
   {
     "slug": "samsonite-pro-dlx-55",
@@ -89,7 +93,8 @@
     "checkedAt": "2026-12-30",
     "genrank": [
       "쌤소나이트-프로디럭스"
-    ]
+    ],
+    "shape": "softside"
   },
   {
     "slug": "samsonite-upscape-55",
@@ -107,7 +112,8 @@
     "checkedAt": "2026-12-30",
     "genrank": [
       "쌤소나이트-업스케이프-samsonite-upscape"
-    ]
+    ],
+    "shape": "frontopen"
   },
   {
     "slug": "tumi-alpha-dual-access",
@@ -125,7 +131,8 @@
     "checkedAt": "2026-12-30",
     "genrank": [
       "투미-alpha-듀얼-액세스형"
-    ]
+    ],
+    "shape": "softside"
   },
   {
     "slug": "american-tourister-rockford-55",
@@ -144,7 +151,8 @@
     "genrank": [
       "아메리칸투어리스터-rockford-sp-55-캐리어",
       "아메리칸투어리스터-rockford-sp"
-    ]
+    ],
+    "shape": "hardshell"
   },
   {
     "slug": "american-tourister-argyle-55",
@@ -162,6 +170,7 @@
     "checkedAt": "2026-12-30",
     "genrank": [
       "아메리칸투어리스터-argyle"
-    ]
+    ],
+    "shape": "hardshell"
   }
 ]

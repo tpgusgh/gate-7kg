@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { judge, type Airline, type Bag } from "./fit.ts";
 
 const load = (f: string) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url), "utf8"));
@@ -49,4 +49,8 @@ test("every hand-checked record has an official source and date", () => {
     assert.match(r.checkedAt, /^\d{4}-\d\d-\d\d$/, r.slug);
   }
   for (const list of [bags, airlines]) assert.equal(new Set(list.map((x) => x.slug)).size, list.length);
+});
+
+test("every suitcase has a 3D model file", () => {
+  for (const b of bags) assert.ok(existsSync(new URL(`../public/models/${b.shape}.glb`, import.meta.url)), b.slug);
 });
