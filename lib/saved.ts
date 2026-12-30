@@ -1,10 +1,10 @@
 import type { Airline, Bag } from "./fit";
 import { ruleText } from "./words.ts";
 
-export type SavedCheck = { airline: string; bag: string; dims: Bag["dims"]; weight: number | null; rule: string; at: string };
+export type SavedCheck = { airline: string; bag: string; dims: Bag["dims"]; weight: number | null; rule: string; at: string; small?: boolean };
 const KEY = "gate-7kg-saved";
 
-export const toSaved = (airline: Airline, bag: Bag, at: string): SavedCheck => ({ airline: airline.slug, bag: bag.slug, dims: bag.dims, weight: bag.weight, rule: ruleText(airline), at });
+export const toSaved = (airline: Airline, bag: Bag, at: string, small = false): SavedCheck => ({ small, airline: airline.slug, bag: bag.slug, dims: bag.dims, weight: bag.weight, rule: ruleText(airline), at });
 
 /** What changed on the site since this check was saved. The visitor's own suitcase never changes by itself. */
 export function changes(s: SavedCheck, airline: Airline, bag: Bag): string[] {

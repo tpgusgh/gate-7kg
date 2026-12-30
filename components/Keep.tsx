@@ -19,8 +19,8 @@ export function Keep({ airline, bag, open, flight, small, left }: Props) {
   const line = `${fullName(bag)}, ${plane}: ${headline(open ? r.expanded : r.size, open, bag.wheels)}`;
 
   const save = () => {
-    const rest = readSaved().filter((s) => s.airline !== airline.slug || s.bag !== bag.slug);
-    setSaid(writeSaved([toSaved(airline, bag, today), ...rest]) ? "저장했어요. 첫 화면에서 다시 볼 수 있고, 규정이 바뀌면 거기서 알려 드려요." : "이 브라우저에서는 저장할 수 없어요. 비공개 창이라면 일반 창에서 열어 주세요.");
+    const rest = readSaved().filter((s) => s.airline !== airline.slug || s.bag !== bag.slug || !!s.small !== small);
+    setSaid(writeSaved([toSaved(airline, bag, today, small), ...rest]) ? "저장했어요. 첫 화면에서 다시 볼 수 있고, 규정이 바뀌면 거기서 알려 드려요." : "이 브라우저에서는 저장할 수 없어요. 비공개 창이라면 일반 창에서 열어 주세요.");
   };
   const share = async () => {
     try {
@@ -46,7 +46,7 @@ export function Keep({ airline, bag, open, flight, small, left }: Props) {
       <p>결과를 저장하거나, 출발 전날 가방 무게를 재라는 알림을 달력에 넣으세요.</p>
       <div className="keep">
         <div>
-          {!small && <button type="button" className="main" onClick={save}>이 결과 저장</button>}
+          <button type="button" className="main" onClick={save}>이 결과 저장</button>
           <button type="button" onClick={share}>공유하기</button>
         </div>
         <div>
