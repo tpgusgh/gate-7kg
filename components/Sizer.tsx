@@ -5,9 +5,9 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import type { Dims } from "@/lib/fit";
+import type { Bag, Dims } from "@/lib/fit";
 
-type Props = { dims: Dims; box: Dims | null; onReady: () => void };
+type Props = { shape: Bag["shape"]; dims: Dims; box: Dims | null; onReady: () => void };
 type Target = { size: THREE.Vector3; y: number; aim: number; far: number };
 
 const TUBE = 1.4;
@@ -43,7 +43,7 @@ function targetFor(dims: Dims, box: Dims | null): Target {
   return { size: new THREE.Vector3(w, h, d), y: !lim ? 0 : jammed ? FLOOR + lim[0] : FLOOR, aim: jammed ? 57 : 28, far: jammed ? 300 : 205 };
 }
 
-export default function Sizer({ dims, box, onReady }: Props) {
+export default function Sizer({ shape, dims, box, onReady }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const update = useRef<((dims: Dims, box: Dims | null) => void) | null>(null);
   const latest = useRef({ dims, box, onReady });
@@ -161,7 +161,7 @@ export default function Sizer({ dims, box, onReady }: Props) {
     watch.observe(el);
 
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-    loader.load("/models/hardshell.glb", ({ scene: model }) => {
+    loader.load(`/models/${shape}.glb`, ({ scene: model }) => {
       if (!alive) return free(model);
       const bounds = new THREE.Box3().setFromObject(model);
       const s = bounds.getSize(new THREE.Vector3());
@@ -199,7 +199,7 @@ export default function Sizer({ dims, box, onReady }: Props) {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, []);
+  }, [shape]);
 
   const key = `${dims}|${box}`;
   useEffect(() => { update.current?.(latest.current.dims, latest.current.box); }, [key]);
