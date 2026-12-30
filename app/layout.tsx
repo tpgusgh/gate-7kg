@@ -21,7 +21,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <header className="sign">
           <div className="wrap">
             <Link href="/">게이트 앞 7kg</Link>
-            <nav><Link href="/data">숫자 출처</Link></nav>
+            <nav><Link href="/table">전체 표</Link><Link href="/data">숫자 출처</Link></nav>
           </div>
         </header>
         <main className="wrap">{children}</main>

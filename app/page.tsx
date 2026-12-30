@@ -20,7 +20,7 @@ export default function Home() {
       <Saved />
       <section>
         <h2>항공사마다 결과가 달라요</h2>
-        <p>추천 캐리어 {recommended.length}개 중 규격에 들어가는 개수예요.</p>
+        <p>추천 캐리어 {recommended.length}개 중 규격에 들어가는 개수예요. <Link href="/table">캐리어별 결과까지 한 표로 보기</Link></p>
         <ul className="rows">
           {airlines.map((a) => {
             const n = judged(a).filter((x) => canBoard(x.result)).length;

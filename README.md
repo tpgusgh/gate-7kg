@@ -21,6 +21,12 @@ GenRank.com 공모전 2027 개발 트랙 출품작입니다. 추천 데이터 �
 
 ![넓은 화면](docs/screens/desktop.png)
 
+### 전체 표
+
+[AI가 추천한 캐리어와 항공사의 모든 조합](https://gate-7kg.vercel.app/table)을 한 표에서 봅니다. 숫자는 데이터가 바뀌면 다시 계산됩니다.
+
+![휴대폰에서 본 전체 표](docs/screens/phone-table.png)
+
 ### 문제가 생겼을 때
 
 | 상황 | 화면 |
