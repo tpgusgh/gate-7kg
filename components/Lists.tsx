@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { canBoard, fullName, genrank, GENRANK_URL } from "@/lib/data";
+import { canBoard, categoryUrl, fullName, genrank, productUrl, questionUrl } from "@/lib/data";
 import type { Airline, Bag, Result } from "@/lib/fit";
 import { overText } from "@/lib/words";
+import { StaleNote } from "./StaleNote";
 
 export const statusText = (r: Result) =>
   !r.size ? "치수 확인 필요" : canBoard(r) ? `짐 ${Math.max(0, r.leftKg ?? 0).toFixed(1)}kg` : "초과";
@@ -33,9 +34,13 @@ export function Source({ bag }: { bag?: Bag }) {
           ? `최근 4주 동안 AI에게 ${genrank.trials}번 물었을 때 ${p.models.join(", ")} 답변에서 적어도 ${p.mentions}번 나온 캐리어예요.`
           : bag ? "최근 4주 답변에는 나오지 않은 캐리어예요." : `AI ${genrank.models.length}개의 답변에서 이름이 나오고, 제조사 치수를 확인한 캐리어만 다뤄요.`}
       </p>
-      <p>
-        질문: “{genrank.question.text}” 데이터 출처: <a href={GENRANK_URL}>GenRank.com</a>, {genrank.week} 주 측정. 횟수는 이 사이트가 집계했어요.
-      </p>
+      <ul>
+        <li>질문: <a href={questionUrl}>“{genrank.question.text}” 답변 보기</a></li>
+        {p?.pages[0] && <li>제품: <a href={productUrl(p.pages[0])}>GenRank.com의 {fullName(bag!)} 페이지</a></li>}
+        <li>분야: <a href={categoryUrl}>GenRank.com 캐리어 및 여행가방 순위</a></li>
+      </ul>
+      <p>데이터 출처: GenRank.com, {genrank.week} 주 측정. 횟수는 이 사이트가 집계했어요.</p>
+      <StaleNote week={genrank.week} />
     </aside>
   );
 }

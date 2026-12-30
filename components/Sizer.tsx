@@ -9,7 +9,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { BELT, BIN, buildCutscene, captionAt, FLOOR, GATE, LOADER, sample, SLOPE, type Cutscene } from "@/lib/cutscene";
 import type { Bag, Dims, Over } from "@/lib/fit";
 
-type Props = { shape: Bag["shape"]; dims: Dims; box: Dims | null; over: Over[]; sumLimit: number | null; play: number; flight: string | null; seats: 2 | 3; onReady: () => void; onCaption: (text: string | null) => void };
+type Props = { shape: Bag["shape"]; dims: Dims; box: Dims | null; over: Over[]; sumLimit: number | null; play: number; flight: string | null; seats: 2 | 3; onReady: () => void; onFail: () => void; onCaption: (text: string | null) => void };
 type Target = { size: THREE.Vector3; y: number; aim: number; far: number };
 
 const TUBE = 1.4;
@@ -192,6 +192,7 @@ export default function Sizer(props: Props) {
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     } catch {
+      latest.current.onFail();
       return; // No WebGL: the flat drawing under this layer stays visible.
     }
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -402,7 +403,7 @@ export default function Sizer(props: Props) {
       start.current = startCut;
       stop.current = () => { cancelAnimationFrame(raf); raf = 0; endCut(); };
       if (latest.current.play > 0) startCut();
-    }, undefined, () => {}); // Model failed to load: the flat drawing stays.
+    }, undefined, () => alive && latest.current.onFail()); // Model failed to load: the flat drawing stays.
 
     return () => {
       alive = false;

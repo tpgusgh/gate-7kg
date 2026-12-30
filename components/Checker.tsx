@@ -2,16 +2,20 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { genrank, productUrl } from "@/lib/data";
 import { checkSize, judge, type Airline, type Bag, type Dims } from "@/lib/fit";
 import { packing } from "@/lib/packing";
 import { headline, reason, ruleText } from "@/lib/words";
 import { loadFlight, planeRule, type Trip } from "@/lib/flight";
 import { Flat } from "./Flat";
 import { FlightBox } from "./FlightBox";
+import { Keep } from "./Keep";
 import { MyBag } from "./MyBag";
 import { Picker } from "./Picker";
 
-const Sizer = dynamic(() => import("./Sizer"), { ssr: false });
+// If the 3D code itself does not arrive, report it like any other 3D failure.
+const NoSizer = ({ onFail }: { onFail: () => void }) => { useEffect(onFail, []); return null; };
+const Sizer = dynamic(() => import("./Sizer").then((m) => m.default).catch(() => NoSizer as unknown as typeof import("./Sizer").default), { ssr: false });
 
 const KEY = "gate-7kg-packing";
 const SEEN = "gate-7kg-seen";
@@ -25,7 +29,9 @@ export function Checker({ airline: listed, bag: chosen }: { airline: Airline; ba
   const airline = planeRule(listed, trip?.kind ?? null);
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState<Bag["shape"] | null>(null);
+  const said = genrank.products[bag.slug];
   const ready = loaded === bag.shape;
+  const [failed, setFailed] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const [play, setPlay] = useState(0);
   const [caption, setCaption] = useState<string | null>(null);
@@ -92,14 +98,19 @@ export function Checker({ airline: listed, bag: chosen }: { airline: Airline; ba
           {dims && (
             <>
               <div style={{ opacity: ready ? 0 : 1 }}><Flat dims={dims} box={box} /></div>
-              <Sizer key={bag.shape} shape={bag.shape} dims={dims} box={box} over={size?.over ?? []} sumLimit={airline.sum} play={play} flight={flight?.code ?? null} seats={trip?.kind === "small" ? 2 : 3} onCaption={(text) => { setCaption(text); if (!text) setPlay(0); }} onReady={() => setLoaded(bag.shape)} />
+              <Sizer key={bag.shape} shape={bag.shape} dims={dims} box={box} over={size?.over ?? []} sumLimit={airline.sum} play={play} flight={flight?.code ?? null} seats={trip?.kind === "small" ? 2 : 3} onCaption={(text) => { setCaption(text); if (!text) setPlay(0); }} onReady={() => { setLoaded(bag.shape); setFailed(false); }} onFail={() => setFailed(true)} />
               {caption && (
                 <div className="caption">
                   <span aria-hidden="true">{caption}</span>
                   <button type="button" onClick={() => setPlay(0)}>건너뛰기</button>
                 </div>
               )}
-              {!caption && <small>{!box && "세 변의 합으로만 재는 규정이라 틀이 없어요. "}모양은 예시, 크기는 실제 치수예요.{ready && " 돌려 볼 수 있어요."}</small>}
+              {!ready && (
+                <div className="wait" role="status">
+                  {failed ? <>3D를 불러오지 못해 그림으로 보여 드려요. 판정은 그대로 맞아요. <button type="button" onClick={() => location.reload()}>다시 불러오기</button></> : "3D 가방을 불러오고 있어요. 먼저 그림으로 보세요."}
+                </div>
+              )}
+              {!caption && ready && <small>{!box && "세 변의 합으로만 재는 규정이라 틀이 없어요. "}모양은 예시, 크기는 실제 치수예요. 돌려 볼 수 있어요.</small>}
             </>
           )}
         </div>
@@ -122,6 +133,7 @@ export function Checker({ airline: listed, bag: chosen }: { airline: Airline; ba
           <dl className="sizes">
             <dt>가방</dt><dd>{dims ? `${dims.join("×")}cm` : "확인 필요"}{bag.weight !== null && `, 빈 무게 ${bag.weight}kg`}</dd>
             <dt>허용</dt><dd>{ruleText(airline)}</dd>
+            {said && said.mentions > 0 && <><dt>추천</dt><dd>AI 답변에 적어도 {said.mentions}번. <a href={productUrl(said.pages[0])}>GenRank.com에서 보기</a></dd></>}
           </dl>
           {airline.note && <p className="note">{airline.note}</p>}
           {!mine && <p className="note">목록에 없는 가방이면 <Link href={`/${airline.slug}/my-bag`} scroll={false}>치수를 직접 넣어 보세요</Link>.</p>}
@@ -159,6 +171,7 @@ export function Checker({ airline: listed, bag: chosen }: { airline: Airline; ba
           </>
         )}
       </section>
+      <Keep airline={airline} bag={bag} open={open} flight={flight?.code ?? null} small={trip?.kind === "small" && !!listed.small} left={left} />
     </>
   );
 }

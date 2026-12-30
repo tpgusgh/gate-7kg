@@ -4,7 +4,7 @@ import { summarize, weekIsFinal } from "./fetch-genrank.mjs";
 
 const data = () => ({
   week_start: "2026-12-27",
-  question: { slug: "q", text: "?" },
+  question: { slug: "q", text: "?", categories: ["c"] },
   models: [{ model_id: "m1", name: "One" }, { model_id: "m2", name: "Two" }],
   responses: [{ model_id: "m1", entities: [{ slug: "bag-a" }] }, { model_id: "m2", entities: [] }],
   entities: [{ id: "1", slug: "bag-a" }, { id: "2", slug: "bag-a-long" }],
@@ -19,7 +19,7 @@ const bags = [{ slug: "a", genrank: ["bag-a", "bag-a-long"] }, { slug: "b", genr
 test("two spellings of one product are not counted twice", () => {
   const s = summarize(data(), bags);
   assert.equal(s.trials, 8);
-  assert.deepEqual(s.products.a, { mentions: 3, models: ["One", "Two"], thisWeek: ["One"] });
+  assert.deepEqual(s.products.a, { mentions: 3, pages: ["bag-a-long", "bag-a"], models: ["One", "Two"], thisWeek: ["One"] });
   assert.equal(s.products.b.mentions, 0);
 });
 
