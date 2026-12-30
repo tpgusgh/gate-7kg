@@ -4,6 +4,7 @@ import { fullName } from "@/lib/data";
 import { judge, type Airline, type Bag } from "@/lib/fit";
 import { readSaved, reminder, toSaved, writeSaved } from "@/lib/saved";
 import { headline, ruleText } from "@/lib/words";
+import { Share } from "./Share";
 
 type Props = { airline: Airline; bag: Bag; open: boolean; flight: string | null; small: boolean; left: number | null };
 
@@ -22,15 +23,6 @@ export function Keep({ airline, bag, open, flight, small, left }: Props) {
     const rest = readSaved().filter((s) => s.airline !== airline.slug || s.bag !== bag.slug || !!s.small !== small);
     setSaid(writeSaved([toSaved(airline, bag, today, small), ...rest]) ? "저장했어요. 첫 화면에서 다시 볼 수 있고, 규정이 바뀌면 거기서 알려 드려요." : "이 브라우저에서는 저장할 수 없어요. 비공개 창이라면 일반 창에서 열어 주세요.");
   };
-  const share = async () => {
-    try {
-      if (navigator.share) return await navigator.share({ text: line, url: location.href });
-      await navigator.clipboard.writeText(`${line}\n${location.href}`);
-      setSaid("결과와 주소를 복사했어요.");
-    } catch (e) {
-      if ((e as Error).name !== "AbortError") setSaid("공유하지 못했어요. 주소창의 주소를 복사해 주세요.");
-    }
-  };
   const remind = () => {
     const body = [line, `허용: ${ruleText(airline)}`, left !== null && `지금 넣은 짐 기준 ${left < 0 ? `${-left}kg 초과` : `${left}kg 남음`}`, "출발 전에 항공사 안내를 한 번 더 확인하세요.", location.href].filter(Boolean).join("\n");
     const url = URL.createObjectURL(new Blob([reminder(date, `내일 출발, 가방 무게 재기 (${plane})`, body, new Date())], { type: "text/calendar" }));
@@ -47,7 +39,7 @@ export function Keep({ airline, bag, open, flight, small, left }: Props) {
       <div className="keep">
         <div>
           <button type="button" className="main" onClick={save}>이 결과 저장</button>
-          <button type="button" onClick={share}>공유하기</button>
+          <Share text={line} onSaid={setSaid} />
         </div>
         <div>
           <label>출발하는 날<input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} /></label>

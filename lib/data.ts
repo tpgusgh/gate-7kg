@@ -38,3 +38,14 @@ export const judged = (airline: Airline, list: Bag[] = recommended) =>
     .map((bag) => ({ bag, result: judge(bag, airline) }))
     .sort((a, b) => order[a.result.verdict] - order[b.result.verdict] || (b.result.leftKg ?? 0) - (a.result.leftKg ?? 0));
 export const canBoard = (r: Result) => r.verdict === "fits" || r.verdict === "closed-only";
+
+/** Every AI-named suitcase against every airline, most accepted first. */
+const accepted = (b: Bag) => airlines.filter((a) => canBoard(judge(b, a))).length;
+const accepts = (a: Airline) => recommended.filter((b) => canBoard(judge(b, a))).length;
+export const table = {
+  bags: recommended.map((bag) => ({ bag, count: accepted(bag) })).sort((a, b) => b.count - a.count),
+  airlines: airlines.map((airline) => ({ airline, count: accepts(airline) })).sort((a, b) => b.count - a.count),
+};
+export const everywhere = table.bags.filter((x) => x.count === airlines.length).length;
+export const nowhere = table.bags.filter((x) => x.count === 0).length;
+export const tableLine = `AI가 추천한 캐리어 ${recommended.length}개 중 항공사 ${airlines.length}곳 모두에 들고 탈 수 있는 건 ${everywhere}개`;
