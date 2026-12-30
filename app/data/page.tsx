@@ -25,7 +25,7 @@ export default function DataPage() {
         <h2>캐리어 치수</h2>
         <div className="scroll"><table>
           <thead><tr><th>캐리어</th><th>치수</th><th>확장 두께</th><th>빈 무게</th><th>확인</th></tr></thead>
-          <tbody>{bags.map((b) => <tr key={b.slug}><td>{fullName(b)}</td><td>{b.dims ? `${b.dims.join("×")}cm` : "확인 필요"}{b.wheels === "unstated" && <><br />바퀴 포함 여부 미표기</>}</td><td>{b.expandedDepth ? `${b.expandedDepth}cm` : "없음"}</td><td>{b.weight ?? "확인 필요"}kg</td><td><a href={b.source}>제조사</a><br />{b.checkedAt}</td></tr>)}</tbody>
+          <tbody>{bags.map((b) => <tr key={b.slug}><td>{fullName(b)}{b.note && <><br />{b.note}</>}</td><td>{b.dims ? `${b.dims.join("×")}cm` : "확인 필요"}{b.wheels === "unstated" && <><br />바퀴 포함 여부 미표기</>}</td><td>{b.expandedDepth ? `${b.expandedDepth}cm` : "표기 없음"}</td><td>{b.weight ?? "확인 필요"}kg</td><td><a href={b.source}>제조사</a><br />{b.checkedAt}{b.via === "search" && ", 검색 사본"}</td></tr>)}</tbody>
         </table></div>
       </section>
     </>

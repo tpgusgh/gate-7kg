@@ -33,7 +33,7 @@ export default async function BagPage({ params }: Props) {
   return (
     <>
       <div className="lead"><h1>{fullName(bag)}, {airline.name}에 들고 탈 수 있을까?</h1></div>
-      <Checker airline={airline} bag={bag} airlines={airlines.map(({ slug, name }) => ({ slug, name }))} bags={bags.map((b) => ({ slug: b.slug, name: fullName(b) }))} />
+      <Checker airline={airline} bag={bag} />
       <section>
         <h2>{airline.name}에 들어가는 다른 추천 캐리어</h2>
         {others.length ? <BagRows airline={airline} rows={others} /> : <p>확인한 캐리어 중에는 더 없어요.</p>}

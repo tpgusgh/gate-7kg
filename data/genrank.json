@@ -91,6 +91,124 @@
         "Naver AI Tab"
       ],
       "thisWeek": []
+    },
+    "american-tourister-hundo-55": {
+      "mentions": 3,
+      "models": [
+        "Naver AI Tab"
+      ],
+      "thisWeek": [
+        "Naver AI Tab"
+      ]
+    },
+    "american-tourister-squasem-55": {
+      "mentions": 0,
+      "models": [],
+      "thisWeek": []
+    },
+    "american-tourister-linex-55": {
+      "mentions": 0,
+      "models": [],
+      "thisWeek": []
+    },
+    "american-tourister-aerostep-55": {
+      "mentions": 0,
+      "models": [],
+      "thisWeek": []
+    },
+    "american-tourister-robotech-55": {
+      "mentions": 0,
+      "models": [],
+      "thisWeek": []
+    },
+    "american-tourister-senna-55": {
+      "mentions": 0,
+      "models": [],
+      "thisWeek": []
+    },
+    "american-tourister-curio-50": {
+      "mentions": 0,
+      "models": [],
+      "thisWeek": []
+    },
+    "samsonite-toiis-55": {
+      "mentions": 0,
+      "models": [],
+      "thisWeek": []
+    },
+    "samsonite-westmere-55": {
+      "mentions": 0,
+      "models": [],
+      "thisWeek": []
+    },
+    "samsonite-freeform-carry-on": {
+      "mentions": 4,
+      "models": [
+        "Claude Haiku 5.5"
+      ],
+      "thisWeek": [
+        "Claude Haiku 5.5"
+      ]
+    },
+    "travelpro-platinum-elite-21": {
+      "mentions": 3,
+      "models": [
+        "Claude Haiku 5.5"
+      ],
+      "thisWeek": [
+        "Claude Haiku 5.5"
+      ]
+    },
+    "travelpro-maxlite-5-21": {
+      "mentions": 5,
+      "models": [
+        "Claude Haiku 5.5",
+        "Gemini 3.5 Flash-Lite",
+        "Google AI Overviews"
+      ],
+      "thisWeek": [
+        "Claude Haiku 5.5",
+        "Google AI Overviews"
+      ]
+    },
+    "travelpro-maxlite-5-international": {
+      "mentions": 0,
+      "models": [],
+      "thisWeek": []
+    },
+    "away-carry-on": {
+      "mentions": 3,
+      "models": [
+        "Claude Haiku 5.5"
+      ],
+      "thisWeek": [
+        "Claude Haiku 5.5"
+      ]
+    },
+    "away-bigger-carry-on": {
+      "mentions": 3,
+      "models": [
+        "Claude Haiku 5.5"
+      ],
+      "thisWeek": [
+        "Claude Haiku 5.5"
+      ]
+    },
+    "rimowa-original-cabin": {
+      "mentions": 3,
+      "models": [
+        "Gemini 3.5 Flash-Lite",
+        "Google AI Overviews"
+      ],
+      "thisWeek": [
+        "Gemini 3.5 Flash-Lite",
+        "Google AI Overviews"
+      ]
+    },
+    "rimowa-original-cabin-s": {
+      "mentions": 0,
+      "models": [],
+      "thisWeek": []
     }
   }
 }

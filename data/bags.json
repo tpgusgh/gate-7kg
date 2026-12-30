@@ -17,7 +17,8 @@
       "쌤소나이트-c-lite-55-20-exp-ltd",
       "쌤소나이트-c-lite-55-20"
     ],
-    "shape": "hardshell"
+    "shape": "hardshell",
+    "alias": "삼소나이트 샘소나이트 samsonite samsonite c lite 55 씨라이트"
   },
   {
     "slug": "samsonite-proxis-55",
@@ -37,7 +38,8 @@
       "samsonite-proxis-55-20-exp",
       "쌤소나이트-proxis-55-20"
     ],
-    "shape": "hardshell"
+    "shape": "hardshell",
+    "alias": "삼소나이트 샘소나이트 samsonite samsonite proxis 55 프록시스"
   },
   {
     "slug": "samsonite-neopod-55",
@@ -56,7 +58,8 @@
     "genrank": [
       "쌤소나이트-네오팟"
     ],
-    "shape": "frontopen"
+    "shape": "frontopen",
+    "alias": "삼소나이트 샘소나이트 samsonite samsonite neopod 55"
   },
   {
     "slug": "samsonite-minter-55",
@@ -75,7 +78,8 @@
     "genrank": [
       "쌤소나이트-민터"
     ],
-    "shape": "hardshell"
+    "shape": "hardshell",
+    "alias": "삼소나이트 샘소나이트 samsonite samsonite minter 55"
   },
   {
     "slug": "samsonite-pro-dlx-55",
@@ -94,7 +98,8 @@
     "genrank": [
       "쌤소나이트-프로디럭스"
     ],
-    "shape": "softside"
+    "shape": "softside",
+    "alias": "삼소나이트 샘소나이트 samsonite samsonite pro dlx 55"
   },
   {
     "slug": "samsonite-upscape-55",
@@ -113,7 +118,8 @@
     "genrank": [
       "쌤소나이트-업스케이프-samsonite-upscape"
     ],
-    "shape": "frontopen"
+    "shape": "frontopen",
+    "alias": "삼소나이트 샘소나이트 samsonite samsonite upscape 55"
   },
   {
     "slug": "tumi-alpha-dual-access",
@@ -132,7 +138,8 @@
     "genrank": [
       "투미-alpha-듀얼-액세스형"
     ],
-    "shape": "softside"
+    "shape": "softside",
+    "alias": "tumi tumi alpha dual access"
   },
   {
     "slug": "american-tourister-rockford-55",
@@ -152,7 +159,8 @@
       "아메리칸투어리스터-rockford-sp-55-캐리어",
       "아메리칸투어리스터-rockford-sp"
     ],
-    "shape": "hardshell"
+    "shape": "hardshell",
+    "alias": "american tourister 아메리칸 투어리스터 아메투 american tourister rockford 55"
   },
   {
     "slug": "american-tourister-argyle-55",
@@ -171,6 +179,344 @@
     "genrank": [
       "아메리칸투어리스터-argyle"
     ],
-    "shape": "hardshell"
+    "shape": "hardshell",
+    "alias": "american tourister 아메리칸 투어리스터 아메투 american tourister argyle 55"
+  },
+  {
+    "slug": "american-tourister-hundo-55",
+    "name": "훈도 55/20 TSA V2",
+    "brand": "아메리칸투어리스터",
+    "dims": [
+      55,
+      36,
+      24
+    ],
+    "expandedDepth": null,
+    "weight": 2.5,
+    "wheels": "unstated",
+    "shape": "hardshell",
+    "source": "https://www.americantourister.co.kr/hundo/spinner-55-20-tsa-v2/at-157089-8900.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "아메리칸투어리스터-hundo"
+    ],
+    "alias": "american tourister 아메리칸 투어리스터 아메투 american tourister hundo 55"
+  },
+  {
+    "slug": "american-tourister-squasem-55",
+    "name": "스콰셈 55/20 EXP TSA V2",
+    "brand": "아메리칸투어리스터",
+    "dims": [
+      55,
+      36,
+      24
+    ],
+    "expandedDepth": 27,
+    "weight": 2.92,
+    "wheels": "unstated",
+    "shape": "hardshell",
+    "source": "https://www.americantourister.co.kr/squasem/spinner-55-20-exp-tsa-v2/at-156704-0513.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [],
+    "alias": "american tourister 아메리칸 투어리스터 아메투 american tourister squasem 55"
+  },
+  {
+    "slug": "american-tourister-linex-55",
+    "name": "리넥스 55/20 TSA R V2",
+    "brand": "아메리칸투어리스터",
+    "dims": [
+      55.5,
+      36.5,
+      22.5
+    ],
+    "expandedDepth": null,
+    "weight": 2.3,
+    "wheels": "unstated",
+    "shape": "hardshell",
+    "source": "https://www.americantourister.co.kr/linex/spinner-55-20-tsa-r-v2/at-157409-1864.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [],
+    "alias": "american tourister 아메리칸 투어리스터 아메투 american tourister linex 55"
+  },
+  {
+    "slug": "american-tourister-aerostep-55",
+    "name": "에어로스텝 55/20 EXP TSA",
+    "brand": "아메리칸투어리스터",
+    "dims": [
+      55,
+      40,
+      20
+    ],
+    "expandedDepth": 23,
+    "weight": 2.3,
+    "wheels": "unstated",
+    "shape": "hardshell",
+    "source": "https://www.americantourister.co.kr/aerostep/spinner-55-20-exp-tsa/at-146819-1041.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [],
+    "alias": "american tourister 아메리칸 투어리스터 아메투 american tourister aerostep 55"
+  },
+  {
+    "slug": "american-tourister-robotech-55",
+    "name": "로보텍 55/20 TSA PV V2",
+    "brand": "아메리칸투어리스터",
+    "dims": [
+      54.5,
+      37.5,
+      23
+    ],
+    "expandedDepth": null,
+    "weight": 2.9,
+    "wheels": "unstated",
+    "shape": "hardshell",
+    "source": "https://www.americantourister.co.kr/robotech/sp55-20-tsa-pv-v2/at-156710-1041.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [],
+    "alias": "american tourister 아메리칸 투어리스터 아메투 american tourister robotech 55"
+  },
+  {
+    "slug": "american-tourister-senna-55",
+    "name": "세나 55/20 TSA V3",
+    "brand": "아메리칸투어리스터",
+    "dims": [
+      55,
+      36,
+      24
+    ],
+    "expandedDepth": null,
+    "weight": 2.8,
+    "wheels": "unstated",
+    "shape": "hardshell",
+    "source": "https://www.americantourister.co.kr/senna/spinner-55-20-tsa-v3/at-157095-1562.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [],
+    "alias": "american tourister 아메리칸 투어리스터 아메투 american tourister senna 55"
+  },
+  {
+    "slug": "american-tourister-curio-50",
+    "name": "큐리오 50/18 TSA RT",
+    "brand": "아메리칸투어리스터",
+    "dims": [
+      50.5,
+      44.5,
+      21
+    ],
+    "expandedDepth": null,
+    "weight": 2.2,
+    "wheels": "unstated",
+    "shape": "hardshell",
+    "source": "https://www.americantourister.co.kr/curio/spinner-50-18-tsa-rt/at-153942-1025.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [],
+    "alias": "american tourister 아메리칸 투어리스터 아메투 american tourister curio 50"
+  },
+  {
+    "slug": "samsonite-toiis-55",
+    "name": "토이즈 55/20 EXP",
+    "brand": "쌤소나이트",
+    "dims": [
+      55,
+      37,
+      23
+    ],
+    "expandedDepth": 27,
+    "weight": 3.1,
+    "wheels": "included",
+    "shape": "hardshell",
+    "source": "https://www.samsonite.co.kr/toiis/spinner-55-20-exp/ss-164518-2318.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [],
+    "alias": "삼소나이트 샘소나이트 samsonite samsonite toiis 55"
+  },
+  {
+    "slug": "samsonite-westmere-55",
+    "name": "블랙라벨 웨스트미어 55/20",
+    "brand": "쌤소나이트",
+    "dims": [
+      55,
+      35,
+      25
+    ],
+    "expandedDepth": null,
+    "weight": 3.4,
+    "wheels": "included",
+    "shape": "softside",
+    "source": "https://www.samsonite.co.kr/sbl-westmere/spinner-55-20/ss-162448-1139.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [],
+    "alias": "삼소나이트 샘소나이트 samsonite samsonite westmere 55"
+  },
+  {
+    "slug": "samsonite-freeform-carry-on",
+    "name": "프리폼 캐리온 스피너",
+    "brand": "쌤소나이트",
+    "dims": [
+      58.4,
+      38.1,
+      24.8
+    ],
+    "expandedDepth": null,
+    "weight": 2.9,
+    "wheels": "unstated",
+    "shape": "hardshell",
+    "source": "https://shop.samsonite.com/luggage-carry-on-luggage/freeform-carry-on-spinner/78255XXXX.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "samsonite-freeform-carry-on-spinner"
+    ],
+    "via": "search",
+    "note": "인치와 파운드로 적힌 미국 공식몰 값을 바꿨어요.",
+    "alias": "삼소나이트 샘소나이트 samsonite samsonite freeform carry on"
+  },
+  {
+    "slug": "travelpro-platinum-elite-21",
+    "name": "플래티넘 엘리트 21인치",
+    "brand": "트래블프로",
+    "dims": [
+      59.7,
+      36.8,
+      22.9
+    ],
+    "expandedDepth": null,
+    "weight": 3.5,
+    "wheels": "included",
+    "shape": "softside",
+    "source": "https://travelpro.com/products/platinum%C2%AE-elite-21-expandable-carry-on-spinner",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "travelpro-platinum-elite",
+      "travelpro-platinum-elite-21-2"
+    ],
+    "via": "search",
+    "note": "인치와 파운드로 적힌 공식몰 값을 바꿨어요. 확장 지퍼를 열면 두께가 약 5cm 늘어요.",
+    "alias": "travelpro travelpro platinum elite 21"
+  },
+  {
+    "slug": "travelpro-maxlite-5-21",
+    "name": "맥스라이트 5 21인치",
+    "brand": "트래블프로",
+    "dims": [
+      58.4,
+      36.8,
+      22.9
+    ],
+    "expandedDepth": null,
+    "weight": 2.4,
+    "wheels": "included",
+    "shape": "softside",
+    "source": "https://travelpro.com/products/maxlite%C2%AE-5-21-expandable-carry-on-spinner",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "travelpro-maxlite-5-21-carry-on-spinner",
+      "트래블프로-맥스라이트"
+    ],
+    "via": "search",
+    "note": "인치와 파운드로 적힌 공식몰 값을 바꿨어요. 확장 지퍼를 열면 두께가 약 5cm 늘어요.",
+    "alias": "travelpro travelpro maxlite 5 21"
+  },
+  {
+    "slug": "travelpro-maxlite-5-international",
+    "name": "맥스라이트 5 인터내셔널",
+    "brand": "트래블프로",
+    "dims": [
+      55.2,
+      40,
+      19.7
+    ],
+    "expandedDepth": null,
+    "weight": 2.4,
+    "wheels": "included",
+    "shape": "softside",
+    "source": "https://travelpro.com/products/maxlite%C2%AE-5-international-expandable-carry-on-spinner",
+    "checkedAt": "2026-12-30",
+    "genrank": [],
+    "via": "search",
+    "note": "인치와 파운드로 적힌 공식몰 값을 바꿨어요. 확장 지퍼를 열면 두께가 늘지만 얼마인지 확인하지 못했어요.",
+    "alias": "travelpro travelpro maxlite 5 international"
+  },
+  {
+    "slug": "away-carry-on",
+    "name": "더 캐리온",
+    "brand": "어웨이",
+    "dims": [
+      55.9,
+      36.6,
+      23.1
+    ],
+    "expandedDepth": null,
+    "weight": 3.4,
+    "wheels": "included",
+    "shape": "hardshell",
+    "source": "https://www.awaytravel.com/products/carry-on-navy-blue",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "away-the-carry-on-2"
+    ],
+    "via": "search",
+    "note": "인치와 파운드로 적힌 공식몰 값을 바꿨어요.",
+    "alias": "away away carry on"
+  },
+  {
+    "slug": "away-bigger-carry-on",
+    "name": "더 비거 캐리온",
+    "brand": "어웨이",
+    "dims": [
+      58.4,
+      39.1,
+      23.9
+    ],
+    "expandedDepth": null,
+    "weight": 3.6,
+    "wheels": "included",
+    "shape": "hardshell",
+    "source": "https://www.awaytravel.com/products/bigger-carry-on-jet-black",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "away-the-bigger-carry-on-2"
+    ],
+    "via": "search",
+    "note": "인치와 파운드로 적힌 공식몰 값을 바꿨어요. 새로 나온 3세대는 더 무거워요.",
+    "alias": "away away bigger carry on"
+  },
+  {
+    "slug": "rimowa-original-cabin",
+    "name": "오리지널 캐빈",
+    "brand": "리모와",
+    "dims": [
+      55,
+      40,
+      23
+    ],
+    "expandedDepth": null,
+    "weight": 4.3,
+    "wheels": "included",
+    "shape": "hardshell",
+    "source": "https://www.rimowa.com/at/en/luggage/colour/black/cabin/92553014.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [
+      "리모와-rimowa-오리지널-캐빈",
+      "오리지널"
+    ],
+    "via": "search",
+    "alias": "rimowa rimowa original cabin"
+  },
+  {
+    "slug": "rimowa-original-cabin-s",
+    "name": "오리지널 캐빈 S",
+    "brand": "리모와",
+    "dims": [
+      55,
+      40,
+      20
+    ],
+    "expandedDepth": null,
+    "weight": 4.2,
+    "wheels": "included",
+    "shape": "hardshell",
+    "source": "https://www.rimowa.com/us/en/luggage/colour/silver/cabin-s/92552004.html",
+    "checkedAt": "2026-12-30",
+    "genrank": [],
+    "via": "search",
+    "alias": "rimowa rimowa original cabin s"
   }
 ]

@@ -14,7 +14,8 @@
     "source": "https://newsroom.airasia.com/news/2024/8/8/-",
     "via": "page",
     "checkedAt": "2026-12-30",
-    "note": "2024년 8월 공지 기준입니다."
+    "note": "2024년 8월 공지 기준입니다.",
+    "alias": "airasia air asia 에어 아시아 ak d7"
   },
   {
     "slug": "jeju-air",
@@ -31,7 +32,8 @@
     "source": "https://www.jejuair.net/ko/linkService/boardingProcessGuide/cabinBaggage.do",
     "via": "search",
     "checkedAt": "2026-12-30",
-    "note": null
+    "note": null,
+    "alias": "jeju air 제주에어 7c"
   },
   {
     "slug": "jin-air",
@@ -48,7 +50,8 @@
     "source": "https://www.jinair.com/ready/carryBaggage?snsLang=ko_KR&ctrCd=KOR",
     "via": "search",
     "checkedAt": "2026-12-30",
-    "note": "12kg까지 되는 노선도 있습니다."
+    "note": "12kg까지 되는 노선도 있습니다.",
+    "alias": "jin air lj"
   },
   {
     "slug": "tway-air",
@@ -65,7 +68,8 @@
     "source": "https://www.twayair.com/app/serviceInfo/contents/1148",
     "via": "search",
     "checkedAt": "2026-12-30",
-    "note": "이름이 바뀌기 전 티웨이항공 안내 기준입니다."
+    "note": "이름이 바뀌기 전 티웨이항공 안내 기준입니다.",
+    "alias": "tway air 티웨이항공 tway trinity tw"
   },
   {
     "slug": "air-busan",
@@ -82,7 +86,8 @@
     "source": "https://m.airbusan.com/mc/common/service/baggage/free",
     "via": "search",
     "checkedAt": "2026-12-30",
-    "note": null
+    "note": null,
+    "alias": "air busan bx"
   },
   {
     "slug": "peach",
@@ -95,7 +100,8 @@
     "source": "https://www.flypeach.com/en/lm/ai/airports/baggage/carry_on_bag",
     "via": "search",
     "checkedAt": "2026-12-30",
-    "note": null
+    "note": null,
+    "alias": "peach 피치 peach aviation mm"
   },
   {
     "slug": "korean-air",
@@ -112,7 +118,8 @@
     "source": "https://www.koreanair.com/contents/plan-your-travel/baggage/carry-on-baggage",
     "via": "search",
     "checkedAt": "2026-12-30",
-    "note": null
+    "note": null,
+    "alias": "korean air ke 칼"
   },
   {
     "slug": "asiana",
@@ -125,6 +132,255 @@
     "source": "https://m.flyasiana.com/C/KR/KO/contents/carry-on-baggage",
     "via": "search",
     "checkedAt": "2026-12-30",
-    "note": null
+    "note": null,
+    "alias": "asiana 아시아나 oz"
+  },
+  {
+    "slug": "parata-air",
+    "name": "파라타항공",
+    "box": [
+      55,
+      40,
+      20
+    ],
+    "sum": 115,
+    "mode": "all",
+    "weightKg": 10,
+    "combined": false,
+    "source": "https://www.parataair.com/ko/contents/baggage/baggage-rule",
+    "via": "page",
+    "checkedAt": "2026-12-30",
+    "note": null,
+    "alias": "parata air we 플라이강원"
+  },
+  {
+    "slug": "eastar-jet",
+    "name": "이스타항공",
+    "box": [
+      55,
+      40,
+      20
+    ],
+    "sum": 115,
+    "mode": "all",
+    "weightKg": 10,
+    "combined": false,
+    "source": "https://www.eastarjet.com/newstar/PGWIK00001",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": "무게 10kg은 국내선 운송약관 기준입니다.",
+    "alias": "eastar jet 이스타젯 ze"
+  },
+  {
+    "slug": "air-premia",
+    "name": "에어프레미아",
+    "box": [
+      55,
+      40,
+      20
+    ],
+    "sum": 115,
+    "mode": "all",
+    "weightKg": 10,
+    "combined": true,
+    "source": "https://www.airpremia.com/a/en/terms/transit",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": null,
+    "alias": "air premia yp"
+  },
+  {
+    "slug": "vietjet-air",
+    "name": "비엣젯항공",
+    "box": [
+      56,
+      36,
+      23
+    ],
+    "sum": null,
+    "mode": "all",
+    "weightKg": 7,
+    "combined": true,
+    "source": "https://www.vietjetair.com/en/pages/notes-for-travel-during-tet-holiday-2024-1705311829926",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": "2024년 1월 공지 기준입니다.",
+    "alias": "vietjet air 비엣젯 비엣제트 vj"
+  },
+  {
+    "slug": "vietnam-airlines",
+    "name": "베트남항공",
+    "box": [
+      56,
+      36,
+      23
+    ],
+    "sum": null,
+    "mode": "all",
+    "weightKg": 10,
+    "combined": true,
+    "source": "https://www.vietnamairlines.com/kh/en/travel-information/baggage/baggage-allowance-hand-baggage",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": "2025년 5월 5일 이후 발권한 이코노미 기준입니다.",
+    "alias": "vietnam airlines 베트남에어 vn"
+  },
+  {
+    "slug": "scoot",
+    "name": "스쿠트항공",
+    "box": [
+      54,
+      38,
+      23
+    ],
+    "sum": null,
+    "mode": "all",
+    "weightKg": 10,
+    "combined": true,
+    "source": "https://www.flyscoot.com/en/book/travel-essentials/baggage-information",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": null,
+    "alias": "scoot 스쿠트 tr"
+  },
+  {
+    "slug": "singapore-airlines",
+    "name": "싱가포르항공",
+    "box": null,
+    "sum": 115,
+    "mode": "any",
+    "weightKg": 7,
+    "combined": false,
+    "source": "https://www.singaporeair.com/en_UK/fr/travel-info/baggage/cabin-baggage/",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": null,
+    "alias": "singapore airlines 싱가폴항공 sq"
+  },
+  {
+    "slug": "cathay-pacific",
+    "name": "캐세이퍼시픽항공",
+    "box": [
+      56,
+      36,
+      23
+    ],
+    "sum": null,
+    "mode": "all",
+    "weightKg": 7,
+    "combined": false,
+    "source": "https://flights.cathaypacific.com/destinations/en_JP/flights-from-tokyo-to-paris",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": null,
+    "alias": "cathay pacific 캐세이퍼시픽 케세이퍼시픽 cx"
+  },
+  {
+    "slug": "hk-express",
+    "name": "홍콩익스프레스",
+    "box": [
+      56,
+      36,
+      23
+    ],
+    "sum": null,
+    "mode": "all",
+    "weightKg": 7,
+    "combined": true,
+    "source": "https://www.hkexpress.com/en/plan-your-trip/baggage/carry-on-baggage",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": "기내 가방이 포함된 운임 기준입니다.",
+    "alias": "hk express 홍콩 익스프레스 hong kong uo"
+  },
+  {
+    "slug": "thai-airways",
+    "name": "타이항공",
+    "box": [
+      56,
+      45,
+      25
+    ],
+    "sum": null,
+    "mode": "all",
+    "weightKg": 7,
+    "combined": false,
+    "source": "https://www.thaiairways.com/en-th/content/baggage/carry-on-baggage/",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": null,
+    "alias": "thai airways 타이 태국항공 tg"
+  },
+  {
+    "slug": "eva-air",
+    "name": "에바항공",
+    "box": [
+      56,
+      36,
+      23
+    ],
+    "sum": 115,
+    "mode": "any",
+    "weightKg": 7,
+    "combined": false,
+    "source": "https://www.evaair.com/en-vn/fly-prepare/baggage/free-baggage/carry-on-baggage/",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": null,
+    "alias": "eva air 에바 br"
+  },
+  {
+    "slug": "ana",
+    "name": "전일본공수(ANA)",
+    "box": [
+      55,
+      40,
+      25
+    ],
+    "sum": 115,
+    "mode": "all",
+    "weightKg": 10,
+    "combined": true,
+    "source": "https://www.ana.co.jp/en/jp/guide/boarding-procedures/baggage/international/carry-rule/",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": "100석 미만 비행기는 더 작아야 합니다.",
+    "alias": "ana 아나항공 all nippon nh"
+  },
+  {
+    "slug": "japan-airlines",
+    "name": "일본항공(JAL)",
+    "box": [
+      55,
+      40,
+      25
+    ],
+    "sum": 115,
+    "mode": "all",
+    "weightKg": 10,
+    "combined": true,
+    "source": "https://www.jal.co.jp/jp/en/inter/baggage/inflight/",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": "100석 미만 비행기는 더 작아야 합니다.",
+    "alias": "japan airlines 잘 jal jl"
+  },
+  {
+    "slug": "zipair",
+    "name": "집에어",
+    "box": [
+      55,
+      40,
+      25
+    ],
+    "sum": null,
+    "mode": "all",
+    "weightKg": 7,
+    "combined": true,
+    "source": "https://www.zipair.net/en/service/baggage",
+    "via": "search",
+    "checkedAt": "2026-12-30",
+    "note": "공식 페이지마다 크기가 조금 달라 수하물 안내 페이지를 따랐습니다.",
+    "alias": "zipair zip air 짚에어 zg"
   }
 ]
