@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BELT, BIN, buildCutscene, captionAt, FLOOR, GATE, sample } from "./cutscene.ts";
+import { BELT, BIN, LOADER, buildCutscene, captionAt, FLOOR, GATE, sample } from "./cutscene.ts";
 
 test("a wide bag stops on the rim and leaves on the belt", () => {
   const c = buildCutscene([55, 40, 20], [56, 36, 23], [{ side: "middle", cm: 4 }], null);
   assert.equal(sample(c.bag, 6)[1], FLOOR + 56);
-  assert.equal(sample(c.bag, c.length)[0], BELT[0]);
+  assert.equal(sample(c.bag, 9.6)[0], BELT[0]);
   assert.equal(captionAt(c, 6), "폭이 4cm 커서 걸렸어요");
   assert.match(captionAt(c, 9), /부쳐야/);
 });
@@ -26,8 +26,11 @@ test("a bag that fits ends inside the closed overhead bin", () => {
   }
 });
 
-test("a bag that is too big never reaches the cabin", () => {
-  assert.equal(buildCutscene([55, 40, 23], [55, 40, 20], [{ side: "short", cm: 3 }], null).cabinAt, Infinity);
+test("a bag that is too big goes to the hold, not the cabin", () => {
+  const c = buildCutscene([55, 40, 23], [55, 40, 20], [{ side: "short", cm: 3 }], null);
+  assert.equal(c.plane, "hold");
+  assert.ok(sample(c.bag, c.length)[2] < LOADER.to[2] - 30);
+  assert.equal(buildCutscene([55, 40, 20], [55, 40, 20], [], null).plane, "cabin");
 });
 
 test("sum rule shows the arithmetic and never lifts the bag into a frame", () => {

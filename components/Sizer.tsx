@@ -6,7 +6,7 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { BELT, BIN, buildCutscene, captionAt, FLOOR, GATE, sample, type Cutscene } from "@/lib/cutscene";
+import { BELT, BIN, buildCutscene, captionAt, FLOOR, GATE, LOADER, sample, SLOPE, type Cutscene } from "@/lib/cutscene";
 import type { Bag, Dims, Over } from "@/lib/fit";
 
 type Props = { shape: Bag["shape"]; dims: Dims; box: Dims | null; over: Over[]; sumLimit: number | null; play: number; onReady: () => void; onCaption: (text: string | null) => void };
@@ -121,6 +121,54 @@ function buildCabin() {
   return { group, door };
 }
 
+// The plane from outside, with the hold door open and a belt loader running up to it.
+function buildHold() {
+  const group = new THREE.Group();
+  const mat = (color: number, roughness = 0.6, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
+  const white = mat(0xf6f7f6, 0.45), yellow = mat(0xffc814), dark = mat(0x1b2123, 0.9), steel = mat(0x8b9698, 0.35, 0.9), belly = mat(0xaab4b5, 0.5);
+  const add = (m: THREE.Material, g: THREE.BufferGeometry, at: [number, number, number], rx = 0) => {
+    const mesh = new THREE.Mesh(g, m);
+    mesh.position.set(...at);
+    mesh.rotation.x = rx;
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+    return mesh;
+  };
+  const R = 130, cy = 190, cz = -170;
+  // A point on the hull; angle 0 faces the camera, positive is lower.
+  const hull = (x: number, a: number, r = R): [number, number, number] => [x, cy - r * Math.sin(a), cz + r * Math.cos(a)];
+  add(white, new THREE.CylinderGeometry(R, R, 900, 72, 1, true), [0, cy, cz]).rotation.z = Math.PI / 2;
+  // Cylinder arcs start at +z here once the axis is turned to run along x.
+  const band = (m: THREE.Material, from: number, to: number) => {
+    const shape = new THREE.CylinderGeometry(R + 0.6, R + 0.6, 900, 24, 1, true, 0, to - from);
+    shape.rotateZ(Math.PI / 2);
+    shape.rotateX(from);
+    const mesh = add(m, shape, [0, cy, cz]);
+    mesh.castShadow = false;
+    (m as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+  };
+  band(yellow, 0.06, 0.14);
+  band(belly, 0.98, 2.2);
+  for (let x = -330; x <= 330; x += 55) add(dark, new RoundedBoxGeometry(17, 25, 8, 3, 3.9), hull(x, -0.2, R - 2), -0.2);
+  const DOOR = 0.61;
+  add(steel, new RoundedBoxGeometry(100, 86, 8, 3, 3.9), hull(0, DOOR, R - 0.5), DOOR);
+  add(dark, new RoundedBoxGeometry(90, 76, 8, 3, 3.9), hull(0, DOOR, R + 0.6), DOOR);
+  const [, hy, hz] = hull(0, DOOR - 0.33, R + 4);
+  add(white, new RoundedBoxGeometry(92, 4, 70, 3, 1.9), [0, hy + 14, hz + 32], -0.42); // door leaf, swung up
+
+  const [a, b] = [LOADER.from, LOADER.to];
+  const length = Math.hypot(b[1] - a[1], b[2] - a[2]);
+  const mid: [number, number, number] = [0, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+  const below = (n: number): [number, number, number] => [mid[0], mid[1] - Math.cos(SLOPE) * n, mid[2] - Math.sin(SLOPE) * n];
+  add(dark, new THREE.BoxGeometry(50, 3, length), below(1.5), SLOPE);
+  for (const s of [-1, 1]) { const rail = add(yellow, new THREE.BoxGeometry(4, 9, length), below(3), SLOPE); rail.position.x = s * 27; }
+  add(yellow, new RoundedBoxGeometry(58, 15, 120, 3, 3), [0, 17, 22]);
+  for (const z of [62, -20]) for (const s of [-1, 1]) add(dark, new THREE.CylinderGeometry(11, 11, 9, 28), [s * 30, 11, z]).rotation.z = Math.PI / 2;
+  for (const s of [-1, 1]) add(steel, new THREE.BoxGeometry(4, 52, 4), [s * 18, 46, -22]);
+  group.visible = false;
+  return group;
+}
+
 // Too wide or too deep: the bag rests on the rim. Otherwise it goes down to the base.
 function targetFor(dims: Dims, box: Dims | null): Target {
   const [h, w, d] = sorted(dims);
@@ -205,7 +253,8 @@ export default function Sizer(props: Props) {
     };
     const airport = buildAirport();
     const cabin = buildCabin();
-    scene.add(airport, cabin.group);
+    const hold = buildHold();
+    scene.add(airport, cabin.group, hold);
     // The scenes are wider than the sizer, so the shadow area grows while one plays.
     const shadowReach = (r: number) => {
       Object.assign(sun.shadow.camera, { left: -r, right: r });
@@ -218,7 +267,7 @@ export default function Sizer(props: Props) {
       if (!cut) return;
       cut = null;
       said = "";
-      airport.visible = cabin.group.visible = false;
+      airport.visible = cabin.group.visible = hold.visible = false;
       if (frame) frame.visible = true;
       bag?.rotation.set(0, 0, 0);
       shadowReach(80);
@@ -238,9 +287,10 @@ export default function Sizer(props: Props) {
       if (!cut || !bag) return;
       const t = (now - cutAt) / 1000;
       if (t >= cut.length) { raf = 0; return endCut(); }
-      const inside = t >= cut.cabinAt;
+      const inside = t >= cut.planeAt;
       airport.visible = !inside;
-      cabin.group.visible = inside;
+      cabin.group.visible = inside && cut.plane === "cabin";
+      hold.visible = inside && cut.plane === "hold";
       if (frame) frame.visible = !inside;
       bag.position.set(...sample(cut.bag, t));
       bag.rotation.x = sample(cut.tilt, t)[0];
@@ -349,6 +399,7 @@ export default function Sizer(props: Props) {
       latest.current.onCaption(null);
       free(airport);
       free(cabin.group);
+      free(hold);
       cancelAnimationFrame(raf);
       watch.disconnect();
       controls.dispose();
