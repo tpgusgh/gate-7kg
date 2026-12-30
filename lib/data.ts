@@ -1,0 +1,32 @@
+import airlinesJson from "@/data/airlines.json";
+import bagsJson from "@/data/bags.json";
+import genrankJson from "@/data/genrank.json";
+import { judge, type Airline, type Bag, type Result } from "./fit";
+
+export const airlines = airlinesJson as unknown as Airline[];
+export const bags = bagsJson as unknown as Bag[];
+export const genrank = genrankJson as {
+  question: { slug: string; text: string };
+  week: string;
+  fromWeek: string;
+  models: string[];
+  trials: number;
+  products: Record<string, { mentions: number; models: string[]; thisWeek: string[] }>;
+};
+
+export const GENRANK_URL = "https://www.genrank.com";
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
+export const fullName = (b: Bag) => `${b.brand} ${b.name}`;
+export const recommended = bags.filter((b) => (genrank.products[b.slug]?.mentions ?? 0) > 0);
+
+const order: Record<Result["verdict"], number> = { fits: 0, "closed-only": 0, unknown: 1, "too-big": 2 };
+export const judged = (airline: Airline, list: Bag[] = recommended) =>
+  list
+    .map((bag) => ({ bag, result: judge(bag, airline) }))
+    .sort((a, b) => order[a.result.verdict] - order[b.result.verdict] || (b.result.leftKg ?? 0) - (a.result.leftKg ?? 0));
+export const canBoard = (r: Result) => r.verdict === "fits" || r.verdict === "closed-only";
