@@ -24,14 +24,18 @@ export function summarize(data, bags) {
   for (const bag of bags) {
     const mine = new Set(bag.genrank);
     const perModel = new Map();
+    const pages = new Set(); // which GenRank product pages these mentions come from
     for (const c of data.cells_4w.cells) {
       if (!mine.has(slugOf.get(c.entity_id))) continue;
+      const slug = slugOf.get(c.entity_id);
+      if (c.mentions > 0) pages.add(slug);
       // One answer can name two spellings of a product, so take the larger count per model, never the sum.
       const old = perModel.get(c.model_id) ?? 0;
       perModel.set(c.model_id, Math.max(old, c.mentions));
     }
     products[bag.slug] = {
       mentions: [...perModel.values()].reduce((a, b) => a + b, 0),
+      pages: [...pages].sort((a, b) => b.length - a.length), // the longest name is the most specific page
       models: [...perModel].filter(([, n]) => n > 0).map(([id]) => names.get(id) ?? id),
       thisWeek: data.responses
         .filter((r) => r.entities.some((e) => mine.has(e.slug)))
@@ -42,7 +46,7 @@ export function summarize(data, bags) {
   const trials = new Map();
   for (const c of data.cells_4w.cells) trials.set(c.model_id, Math.max(trials.get(c.model_id) ?? 0, c.trials));
   return {
-    question: { slug: data.question.slug, text: data.question.text },
+    question: { slug: data.question.slug, text: data.question.text, category: data.question.categories[0] },
     week: data.week_start,
     fromWeek: data.cells_4w.from_week,
     models: data.models.map((m) => m.name),

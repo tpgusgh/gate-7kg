@@ -6,15 +6,18 @@ import { judge, type Airline, type Bag, type Result } from "./fit";
 export const airlines = airlinesJson as unknown as Airline[];
 export const bags = bagsJson as unknown as Bag[];
 export const genrank = genrankJson as {
-  question: { slug: string; text: string };
+  question: { slug: string; text: string; category: string };
   week: string;
   fromWeek: string;
   models: string[];
   trials: number;
-  products: Record<string, { mentions: number; models: string[]; thisWeek: string[] }>;
+  products: Record<string, { mentions: number; pages: string[]; models: string[]; thisWeek: string[] }>;
 };
 
-export const GENRANK_URL = "https://www.genrank.com";
+const GENRANK = "https://www.genrank.com/ko-kr";
+export const questionUrl = `${GENRANK}/q/${genrank.question.slug}`;
+export const categoryUrl = `${GENRANK}/c/${genrank.question.category}`;
+export const productUrl = (page: string) => `${GENRANK}/e/${encodeURIComponent(page)}`;
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL

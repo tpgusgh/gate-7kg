@@ -1,4 +1,4 @@
-import { subject } from "./cutscene";
+import { subject } from "./cutscene.ts";
 import type { Airline, Bag, Over, Size } from "./fit";
 
 const side: Record<Over["side"], string> = { long: "긴 변", middle: "폭", short: "두께", sum: "세 변의 합" };

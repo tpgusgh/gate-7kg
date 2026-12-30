@@ -1,7 +1,8 @@
 {
   "question": {
     "slug": "carry-suitcases-frequent-flyers-ko",
-    "text": "출장이 잦은 사람에게 좋은 기내용 캐리어는?"
+    "text": "출장이 잦은 사람에게 좋은 기내용 캐리어는?",
+    "category": "products-fashion-luggage"
   },
   "week": "2026-12-27",
   "fromWeek": "2026-12-06",
@@ -17,6 +18,10 @@
   "products": {
     "samsonite-c-lite-55": {
       "mentions": 1,
+      "pages": [
+        "쌤소나이트-c-lite-55-20-exp-ltd",
+        "쌤소나이트-c-lite-55-20"
+      ],
       "models": [
         "GPT-6 Luna"
       ],
@@ -26,6 +31,10 @@
     },
     "samsonite-proxis-55": {
       "mentions": 1,
+      "pages": [
+        "samsonite-proxis-55-20-exp",
+        "쌤소나이트-proxis-55-20"
+      ],
       "models": [
         "GPT-6 Luna"
       ],
@@ -35,6 +44,9 @@
     },
     "samsonite-neopod-55": {
       "mentions": 1,
+      "pages": [
+        "쌤소나이트-네오팟"
+      ],
       "models": [
         "Gemini 3.5 Flash-Lite"
       ],
@@ -44,6 +56,9 @@
     },
     "samsonite-minter-55": {
       "mentions": 1,
+      "pages": [
+        "쌤소나이트-민터"
+      ],
       "models": [
         "Gemini 3.5 Flash-Lite"
       ],
@@ -53,6 +68,9 @@
     },
     "samsonite-pro-dlx-55": {
       "mentions": 1,
+      "pages": [
+        "쌤소나이트-프로디럭스"
+      ],
       "models": [
         "Gemini 3.5 Flash-Lite"
       ],
@@ -62,6 +80,9 @@
     },
     "samsonite-upscape-55": {
       "mentions": 1,
+      "pages": [
+        "쌤소나이트-업스케이프-samsonite-upscape"
+      ],
       "models": [
         "GPT-6 Luna"
       ],
@@ -69,6 +90,9 @@
     },
     "tumi-alpha-dual-access": {
       "mentions": 1,
+      "pages": [
+        "투미-alpha-듀얼-액세스형"
+      ],
       "models": [
         "GPT-6 Luna"
       ],
@@ -78,6 +102,10 @@
     },
     "american-tourister-rockford-55": {
       "mentions": 2,
+      "pages": [
+        "아메리칸투어리스터-rockford-sp-55-캐리어",
+        "아메리칸투어리스터-rockford-sp"
+      ],
       "models": [
         "Naver AI Tab"
       ],
@@ -87,6 +115,9 @@
     },
     "american-tourister-argyle-55": {
       "mentions": 2,
+      "pages": [
+        "아메리칸투어리스터-argyle"
+      ],
       "models": [
         "Naver AI Tab"
       ],
@@ -94,6 +125,9 @@
     },
     "american-tourister-hundo-55": {
       "mentions": 3,
+      "pages": [
+        "아메리칸투어리스터-hundo"
+      ],
       "models": [
         "Naver AI Tab"
       ],
@@ -103,46 +137,57 @@
     },
     "american-tourister-squasem-55": {
       "mentions": 0,
+      "pages": [],
       "models": [],
       "thisWeek": []
     },
     "american-tourister-linex-55": {
       "mentions": 0,
+      "pages": [],
       "models": [],
       "thisWeek": []
     },
     "american-tourister-aerostep-55": {
       "mentions": 0,
+      "pages": [],
       "models": [],
       "thisWeek": []
     },
     "american-tourister-robotech-55": {
       "mentions": 0,
+      "pages": [],
       "models": [],
       "thisWeek": []
     },
     "american-tourister-senna-55": {
       "mentions": 0,
+      "pages": [],
       "models": [],
       "thisWeek": []
     },
     "american-tourister-curio-50": {
       "mentions": 0,
+      "pages": [],
       "models": [],
       "thisWeek": []
     },
     "samsonite-toiis-55": {
       "mentions": 0,
+      "pages": [],
       "models": [],
       "thisWeek": []
     },
     "samsonite-westmere-55": {
       "mentions": 0,
+      "pages": [],
       "models": [],
       "thisWeek": []
     },
     "samsonite-freeform-carry-on": {
       "mentions": 4,
+      "pages": [
+        "samsonite-freeform-carry-on-spinner"
+      ],
       "models": [
         "Claude Haiku 5.5"
       ],
@@ -152,6 +197,10 @@
     },
     "travelpro-platinum-elite-21": {
       "mentions": 3,
+      "pages": [
+        "travelpro-platinum-elite-21-2",
+        "travelpro-platinum-elite"
+      ],
       "models": [
         "Claude Haiku 5.5"
       ],
@@ -161,6 +210,10 @@
     },
     "travelpro-maxlite-5-21": {
       "mentions": 5,
+      "pages": [
+        "travelpro-maxlite-5-21-carry-on-spinner",
+        "트래블프로-맥스라이트"
+      ],
       "models": [
         "Claude Haiku 5.5",
         "Gemini 3.5 Flash-Lite",
@@ -173,11 +226,15 @@
     },
     "travelpro-maxlite-5-international": {
       "mentions": 0,
+      "pages": [],
       "models": [],
       "thisWeek": []
     },
     "away-carry-on": {
       "mentions": 3,
+      "pages": [
+        "away-the-carry-on-2"
+      ],
       "models": [
         "Claude Haiku 5.5"
       ],
@@ -187,6 +244,9 @@
     },
     "away-bigger-carry-on": {
       "mentions": 3,
+      "pages": [
+        "away-the-bigger-carry-on-2"
+      ],
       "models": [
         "Claude Haiku 5.5"
       ],
@@ -196,6 +256,10 @@
     },
     "rimowa-original-cabin": {
       "mentions": 3,
+      "pages": [
+        "리모와-rimowa-오리지널-캐빈",
+        "오리지널"
+      ],
       "models": [
         "Gemini 3.5 Flash-Lite",
         "Google AI Overviews"
@@ -207,6 +271,7 @@
     },
     "rimowa-original-cabin-s": {
       "mentions": 0,
+      "pages": [],
       "models": [],
       "thisWeek": []
     }

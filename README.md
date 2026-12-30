@@ -6,7 +6,30 @@ AI가 추천한 기내용 캐리어를 내가 탈 항공사의 규격 틀에 넣
 
 [![시연 영상 보기](docs/demo/poster.jpg)](docs/demo/gate-7kg-demo.mp4)
 
-GenRank.com 공모전 2027 개발 트랙 출품작입니다. 추천 데이터 출처: [GenRank.com](https://www.genrank.com)
+GenRank.com 공모전 2027 개발 트랙 출품작입니다. 추천 데이터 출처: GenRank.com
+
+- 질문: [출장이 잦은 사람에게 좋은 기내용 캐리어는?](https://www.genrank.com/ko-kr/q/carry-suitcases-frequent-flyers-ko)
+- 분야: [캐리어 및 여행가방](https://www.genrank.com/ko-kr/c/products-fashion-luggage)
+
+## 화면
+
+휴대폰 화면을 먼저 만들었습니다. 폭 320, 360, 390, 768, 1280px에서 가로로 넘치지 않는지 확인했습니다.
+
+| 첫 화면 | 항공편으로 재는 장면 | 3D를 못 불러왔을 때 | 저장과 전날 알림 |
+| --- | --- | --- | --- |
+| ![휴대폰 첫 화면](docs/screens/phone-home.png) | ![휴대폰에서 편명을 넣고 탑승구에서 가방을 재는 장면](docs/screens/phone-flight.png) | ![휴대폰에서 3D 대신 그림과 다시 불러오기 단추가 나온 화면](docs/screens/phone-fallback.png) | ![휴대폰에서 결과를 저장하고 알림을 만드는 화면](docs/screens/phone-keep.png) |
+
+![넓은 화면](docs/screens/desktop.png)
+
+### 문제가 생겼을 때
+
+| 상황 | 화면 |
+| --- | --- |
+| 3D가 늦게 옴 | 치수 그림을 먼저 보여 주고 불러오는 중이라고 알림 |
+| 3D를 못 불러옴 | 그림과 판정은 그대로 두고 다시 불러오기 단추 표시 |
+| 검색 결과나 편명이 없음 | 없는 이유와 다음에 할 일을 안내 |
+| GenRank API 오류나 빈 응답 | 지난 데이터를 유지하고, 측정 주로부터 14일이 넘으면 오래된 데이터라고 표시 |
+| 없는 주소 | 첫 화면 검색과 치수 직접 입력으로 안내 |
 
 ## 실행
 

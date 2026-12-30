@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Source } from "@/components/Lists";
-import { airlines, bags, fullName } from "@/lib/data";
+import { airlines, bags, fullName, genrank, productUrl, questionUrl, recommended } from "@/lib/data";
 import { ruleText } from "@/lib/words";
 
 export const metadata: Metadata = { title: "숫자 출처와 계산 방법", description: "캐리어 치수, 항공사 기내 규정, AI 추천 데이터를 어디서 가져와 어떻게 계산했는지 설명합니다.", alternates: { canonical: "/data" } };
@@ -13,6 +13,14 @@ export default function DataPage() {
         <p>가방의 세 변과 허용되는 세 변을 긴 순서대로 놓고 하나씩 비교해요. 짐 무게는 허용 무게에서 빈 가방 무게를 뺀 값이에요. 3D 가방의 모양은 예시이고, 크기는 제조사 치수에 맞췄어요.</p>
       </div>
       <Source />
+      <section>
+        <h2>AI가 추천한 캐리어</h2>
+        <p><a href={questionUrl}>“{genrank.question.text}”</a>라는 질문의 최근 4주 답변 {genrank.trials}번에서 센 횟수예요. 순위가 아니에요.</p>
+        <div className="scroll"><table>
+          <thead><tr><th>캐리어</th><th>나온 횟수</th><th>답한 AI</th><th>GenRank.com</th></tr></thead>
+          <tbody>{recommended.map((b) => { const p = genrank.products[b.slug]; return <tr key={b.slug}><td>{fullName(b)}</td><td>적어도 {p.mentions}번</td><td>{p.models.join(", ")}</td><td><a href={productUrl(p.pages[0])}>제품 페이지</a></td></tr>; })}</tbody>
+        </table></div>
+      </section>
       <section>
         <h2>항공사 규정</h2>
         <p>“검색 사본” 표시는 공식 페이지를 직접 열지 못해 검색엔진에 저장된 같은 페이지의 내용으로 확인했다는 뜻이에요.</p>
