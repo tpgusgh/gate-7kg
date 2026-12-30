@@ -11,7 +11,7 @@ function planeText(kind: Kind | null, a: Airline) {
   if (!kind) return "편명만으로는 기종을 알 수 없어요. 예매 내역에 적힌 기종을 골라 주세요.";
   if (kind === "narrow") return "통로가 하나인 비행기예요. 규격은 항공사 기준 그대로예요.";
   if (kind === "wide") return "통로가 두 개인 비행기예요. 규격은 항공사 기준 그대로예요.";
-  return a.small ? `100석 미만은 규격이 더 작아요. ${a.small.box.join("×")}cm, 세 변의 합 ${a.small.sum}cm까지예요.` : "이 항공사의 소형기 규격은 따로 확인하지 못했어요. 항공사에 물어보세요.";
+  return a.small ? `100석 미만은 규격이 더 작아요. ${a.small.box.join("×")}cm, 세 변의 합 ${a.small.sum}cm까지예요. 화면 아래 추천 목록은 100석 이상 기준이에요.` : "이 항공사의 소형기 규격은 따로 확인하지 못했어요. 항공사에 물어보세요.";
 }
 
 export function FlightBox({ airline, bag, trip, onTrip, onPlay }: { airline: Airline; bag: Bag; trip: Trip | null; onTrip: (t: Trip) => void; onPlay: () => void }) {
