@@ -2,6 +2,10 @@
 
 AI가 추천한 기내용 캐리어를 내가 탈 항공사의 규격 틀에 넣어 보는 웹입니다. 크기가 맞는지, 빈 가방 무게를 빼면 짐을 몇 kg 담을 수 있는지 알려줍니다.
 
+**[사이트 열기: gate-7kg.vercel.app](https://gate-7kg.vercel.app)**
+
+[![시연 영상 보기](docs/demo/poster.jpg)](docs/demo/gate-7kg-demo.mp4)
+
 GenRank.com 공모전 2027 개발 트랙 출품작입니다. 추천 데이터 출처: [GenRank.com](https://www.genrank.com)
 
 ## 실행
