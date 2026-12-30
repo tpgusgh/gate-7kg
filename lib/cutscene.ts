@@ -3,12 +3,16 @@ import type { Dims, Over } from "./fit";
 export type Vec = [number, number, number];
 type Ease = "smooth" | "fall";
 type Key = [at: number, value: Vec, ease?: Ease];
-export type Cutscene = { length: number; bag: Key[]; camera: Key[]; aim: Key[]; captions: [at: number, text: string][] };
+export type Cutscene = { length: number; cabinAt: number; bag: Key[]; tilt: Key[]; door: Key[]; camera: Key[]; aim: Key[]; captions: [at: number, text: string][] };
 
 // Where things stand, in cm. The sizer is at 0,0.
 export const FLOOR = 5; // the sizer's base above the ground
 export const BELT: Vec = [-112, 26, 0];
 export const GATE: Vec = [112, 0, -45];
+
+export const BIN = { floor: 150, height: 38, front: -30, depth: 64 }; // overhead bin above the seats
+export const DOOR_OPEN = -1.95;
+const CABIN = 9.7;
 
 export const subject: Record<Over["side"], string> = { long: "길이가", middle: "폭이", short: "두께가", sum: "세 변의 합이" };
 
@@ -31,21 +35,34 @@ export function buildCutscene(dims: Dims, box: Dims | null, over: Over[], sumLim
   if (fits) {
     if (lim) bag.push([7.5, [0, above, 0]], [8.1, [46, 0, 40]]);
     bag.push([9.6, [GATE[0], 0, GATE[2] - 30]]);
+    // Inside the plane: roll up the aisle, lay the bag flat, slide it in with the wheels toward the aisle.
+    const shelf = BIN.floor + d / 2;
+    bag.push([CABIN, [-125, 0, 30]], [10.9, [0, 0, 30]], [11.1, [0, 0, 30]], [12.2, [0, shelf + 3, 42]], [12.4, [0, shelf + 3, 42]], [13.2, [0, shelf, BIN.front - 4]]);
   } else {
     bag.push([7.5, [-40, Math.max(above, 60), 10]], [8.1, [BELT[0], BELT[1], 10]], [9.6, [BELT[0], BELT[1], -90]]);
   }
 
   const side = fits ? 1 : -1;
+  const camera: Key[] = [[0, [95, 82, 215]], [1.3, [85, 88, 235]], [2.8, [40, 105, 330]], [6.9, [70, 105, 305]], [8, [side * 45, 110, 400]], [9.6, [side * 60, 110, 385]]];
+  const aim: Key[] = [[0, [0, 32, 0]], [1.3, [0, 34, 0]], [2.8, [0, 50, 10]], [6.9, [0, jammed ? 56 : 44, 0]], [8, [side * 62, 48, -10]], [9.6, [side * 78, 44, -20]]];
+  if (fits) {
+    camera.push([CABIN, [75, 125, 470]], [11.1, [70, 130, 455]], [12.4, [60, 165, 330]], [15.4, [48, 160, 310]]);
+    aim.push([CABIN, [0, 100, -30]], [11.1, [0, 102, -30]], [12.4, [0, 146, -30]], [15.4, [0, 142, -30]]);
+  }
   return {
-    length: 10.2,
+    length: fits ? 15.6 : 10.2,
+    cabinAt: fits ? CABIN : Infinity,
     bag,
-    camera: [[0, [95, 82, 215]], [1.3, [85, 88, 235]], [2.8, [40, 105, 330]], [6.9, [70, 105, 305]], [8, [side * 45, 110, 400]], [10.2, [side * 60, 110, 385]]],
-    aim: [[0, [0, 32, 0]], [1.3, [0, 34, 0]], [2.8, [0, 50, 10]], [6.9, [0, jammed ? 56 : 44, 0]], [8, [side * 62, 48, -10]], [10.2, [side * 78, 44, -20]]],
+    tilt: [[0, [0, 0, 0]], [11.2, [0, 0, 0]], [12.2, [fits ? -Math.PI / 2 : 0, 0, 0]]],
+    door: [[0, [DOOR_OPEN, 0, 0]], [13.4, [DOOR_OPEN, 0, 0]], [14.1, [0, 0, 0], "fall"]],
+    camera,
+    aim,
     captions: [
       [0, lim ? "탑승구 앞에는 가방 크기를 재는 틀이 있어요" : "탑승구 앞에서 가방 크기를 재요"],
       [2.2, lim ? "가방이 이 틀에 들어가야 들고 탈 수 있어요" : "이 항공사는 세 변의 길이를 더해서 재요"],
       [5, !lim ? `합치면 ${total}cm, 기준은 ${sumLimit}cm예요` : fits ? "틀 안에 들어갔어요" : `${subject[over[0].side]} ${over[0].cm}cm 커서 걸렸어요`],
       [7.1, fits ? "그대로 들고 타면 돼요" : "들고 못 타요. 위탁 수하물로 부쳐야 해요"],
+      ...(fits ? ([[CABIN, "비행기에 타면 좌석 위 선반에 넣어요"], [13.9, "내릴 때 짐을 기다리지 않아도 돼요"]] as [number, string][]) : []),
     ],
   };
 }

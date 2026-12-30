@@ -2,10 +2,11 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { BELT, buildCutscene, captionAt, FLOOR, GATE, sample, type Cutscene } from "@/lib/cutscene";
+import { BELT, BIN, buildCutscene, captionAt, FLOOR, GATE, sample, type Cutscene } from "@/lib/cutscene";
 import type { Bag, Dims, Over } from "@/lib/fit";
 
 type Props = { shape: Bag["shape"]; dims: Dims; box: Dims | null; over: Over[]; sumLimit: number | null; play: number; onReady: () => void; onCaption: (text: string | null) => void };
@@ -74,6 +75,50 @@ function buildAirport() {
   for (const z of [36, -20]) for (const s of [-1, 1]) add(steel, [3, BELT[1] - 6, 3], BELT[0] + s * 24, (BELT[1] - 6) / 2, z);
   group.visible = false;
   return group;
+}
+
+// A slice of the cabin seen from the aisle: two rows of seats, windows and the overhead bins.
+function buildCabin() {
+  const group = new THREE.Group();
+  const mat = (color: number, roughness = 0.75) => new THREE.MeshStandardMaterial({ color, roughness });
+  const shell = mat(0xf6f7f6), seat = mat(0x5d6a6d, 0.9), cover = mat(0xffc814, 0.9), dark = mat(0x2a3133), glass = new THREE.MeshBasicMaterial({ color: 0xa9cfe6 });
+  const add = (m: THREE.Material, s: [number, number, number], at: [number, number, number], r = 0, parent: THREE.Object3D = group) => {
+    const mesh = new THREE.Mesh(r ? new RoundedBoxGeometry(...s, 3, r) : new THREE.BoxGeometry(...s), m);
+    mesh.position.set(...at);
+    mesh.castShadow = mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  };
+  const wall = BIN.front - 128;
+  add(shell, [330, 215, 3], [0, 107, wall]);
+  for (const x of [-120, -60, 0, 60, 120]) {
+    add(dark, [28, 38, 20], [x, 104, wall - 5], 9.5);
+    add(glass, [23, 33, 20], [x, 104, wall - 4.4], 9.5);
+  }
+  for (const x of [-92, -8, 76]) for (const z of [-62, -104]) {
+    add(seat, [48, 13, 38], [x, 42, z], 4);
+    add(seat, [13, 72, 38], [x + 25, 76, z], 5).rotation.z = -0.12;
+    add(cover, [15, 18, 32], [x + 28.5, 103, z], 4).rotation.z = -0.12;
+    add(dark, [40, 5, 30], [x, 30, z]);
+    for (const s of [-1, 1]) add(dark, [4, 30, 4], [x + s * 15, 15, z]);
+  }
+  const { floor, height, front, depth } = BIN;
+  const W = 96, back = front - depth / 2, top = floor + height;
+  add(shell, [330, 4, depth], [0, floor - 2, back]);
+  add(shell, [330, 5, depth], [0, top + 2.5, back]);
+  add(dark, [330, height, 2], [0, floor + height / 2, front - depth]);
+  for (const x of [-W / 2, W / 2]) add(shell, [3, height, depth], [x, floor + height / 2, back]);
+  for (const s of [-1, 1]) {
+    add(shell, [W, height + 4, 3], [s * (W + 2), floor + height / 2 - 1, front + 1.5], 1.4);
+    add(dark, [16, 3, 1], [s * (W + 2), floor + 5, front + 3.4]);
+  }
+  const door = new THREE.Group();
+  door.position.set(0, top + 1, front + 1.5);
+  add(shell, [W, height + 4, 3], [0, -height / 2 - 2, 0], 1.4, door);
+  add(dark, [16, 3, 1], [0, -height + 4, 1.9], 0, door);
+  group.add(door);
+  group.visible = false;
+  return { group, door };
 }
 
 // Too wide or too deep: the bag rests on the rim. Otherwise it goes down to the base.
@@ -159,7 +204,13 @@ export default function Sizer(props: Props) {
       bag.position.y = y;
     };
     const airport = buildAirport();
-    scene.add(airport);
+    const cabin = buildCabin();
+    scene.add(airport, cabin.group);
+    // The scenes are wider than the sizer, so the shadow area grows while one plays.
+    const shadowReach = (r: number) => {
+      Object.assign(sun.shadow.camera, { left: -r, right: r });
+      sun.shadow.camera.updateProjectionMatrix();
+    };
     let cut: Cutscene | null = null, cutAt = 0, said = "";
     const home = new THREE.Vector3(150, 71, 250); // resting view direction
 
@@ -167,7 +218,10 @@ export default function Sizer(props: Props) {
       if (!cut) return;
       cut = null;
       said = "";
-      airport.visible = false;
+      airport.visible = cabin.group.visible = false;
+      if (frame) frame.visible = true;
+      bag?.rotation.set(0, 0, 0);
+      shadowReach(80);
       controls.enabled = true;
       latest.current.onCaption(null);
       bag?.position.set(0, target.y, 0);
@@ -184,7 +238,13 @@ export default function Sizer(props: Props) {
       if (!cut || !bag) return;
       const t = (now - cutAt) / 1000;
       if (t >= cut.length) { raf = 0; return endCut(); }
+      const inside = t >= cut.cabinAt;
+      airport.visible = !inside;
+      cabin.group.visible = inside;
+      if (frame) frame.visible = !inside;
       bag.position.set(...sample(cut.bag, t));
+      bag.rotation.x = sample(cut.tilt, t)[0];
+      cabin.door.rotation.x = sample(cut.door, t)[0];
       camera.position.set(...sample(cut.camera, t));
       const [ax, ay, az] = sample(cut.aim, t);
       camera.lookAt(ax, ay - 15, az); // leaves room for the caption at the bottom
@@ -202,6 +262,7 @@ export default function Sizer(props: Props) {
       place();
       airport.visible = true;
       controls.enabled = false;
+      shadowReach(170);
       cutAt = performance.now();
       raf = requestAnimationFrame(cutStep);
     };
@@ -287,6 +348,7 @@ export default function Sizer(props: Props) {
       update.current = start.current = stop.current = null;
       latest.current.onCaption(null);
       free(airport);
+      free(cabin.group);
       cancelAnimationFrame(raf);
       watch.disconnect();
       controls.dispose();
