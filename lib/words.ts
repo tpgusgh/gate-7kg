@@ -4,9 +4,10 @@ const side: Record<Over["side"], string> = { long: "긴 변", middle: "폭", sho
 
 export const overText = (over: Over[]) => over.map((o) => `${side[o.side]} ${o.cm}cm`).join(", ");
 
-export function headline(size: Size | null, open: boolean): string {
+export function headline(size: Size | null, open: boolean, wheels: Bag["wheels"]): string {
   if (!size) return "치수를 확인하지 못했어요";
   if (!size.fits) return open ? "지퍼를 열면 안 들어가요" : "안 들어가요";
+  if (wheels === "unstated") return "표기 치수로는 들어가요";
   return size.tight ? "딱 맞게 들어가요" : "들어가요";
 }
 
