@@ -1,0 +1,96 @@
+{
+  "question": {
+    "slug": "carry-suitcases-frequent-flyers-ko",
+    "text": "출장이 잦은 사람에게 좋은 기내용 캐리어는?"
+  },
+  "week": "2026-12-27",
+  "fromWeek": "2026-12-06",
+  "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+  ],
+  "trials": 24,
+  "products": {
+    "samsonite-c-lite-55": {
+      "mentions": 1,
+      "models": [
+        "GPT-6 Luna"
+      ],
+      "thisWeek": [
+        "GPT-6 Luna"
+      ]
+    },
+    "samsonite-proxis-55": {
+      "mentions": 1,
+      "models": [
+        "GPT-6 Luna"
+      ],
+      "thisWeek": [
+        "GPT-6 Luna"
+      ]
+    },
+    "samsonite-neopod-55": {
+      "mentions": 1,
+      "models": [
+        "Gemini 3.5 Flash-Lite"
+      ],
+      "thisWeek": [
+        "Gemini 3.5 Flash-Lite"
+      ]
+    },
+    "samsonite-minter-55": {
+      "mentions": 1,
+      "models": [
+        "Gemini 3.5 Flash-Lite"
+      ],
+      "thisWeek": [
+        "Gemini 3.5 Flash-Lite"
+      ]
+    },
+    "samsonite-pro-dlx-55": {
+      "mentions": 1,
+      "models": [
+        "Gemini 3.5 Flash-Lite"
+      ],
+      "thisWeek": [
+        "Gemini 3.5 Flash-Lite"
+      ]
+    },
+    "samsonite-upscape-55": {
+      "mentions": 1,
+      "models": [
+        "GPT-6 Luna"
+      ],
+      "thisWeek": []
+    },
+    "tumi-alpha-dual-access": {
+      "mentions": 1,
+      "models": [
+        "GPT-6 Luna"
+      ],
+      "thisWeek": [
+        "GPT-6 Luna"
+      ]
+    },
+    "american-tourister-rockford-55": {
+      "mentions": 2,
+      "models": [
+        "Naver AI Tab"
+      ],
+      "thisWeek": [
+        "Naver AI Tab"
+      ]
+    },
+    "american-tourister-argyle-55": {
+      "mentions": 2,
+      "models": [
+        "Naver AI Tab"
+      ],
+      "thisWeek": []
+    }
+  }
+}
