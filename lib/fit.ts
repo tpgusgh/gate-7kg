@@ -12,6 +12,9 @@ export type Bag = {
   source: string;
   checkedAt: string;
   genrank: string[]; // GenRank entity slugs that mean this product
+  alias: string; // other spellings people type in the search
+  via?: "search"; // read in a search engine's copy of the official page
+  note?: string;
 };
 
 export type Airline = {
@@ -26,6 +29,7 @@ export type Airline = {
   via: "page" | "search"; // read on the page itself, or in a search engine's copy of it
   checkedAt: string;
   note: string | null;
+  alias: string;
 };
 
 export type Over = { side: "long" | "middle" | "short" | "sum"; cm: number };

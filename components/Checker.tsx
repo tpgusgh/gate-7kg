@@ -1,21 +1,19 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { checkSize, judge, type Airline, type Bag, type Dims } from "@/lib/fit";
 import { packing } from "@/lib/packing";
 import { headline, reason, ruleText } from "@/lib/words";
 import { Flat } from "./Flat";
+import { Picker } from "./Picker";
 
 const Sizer = dynamic(() => import("./Sizer"), { ssr: false });
 
-type Option = { slug: string; name: string };
 const KEY = "gate-7kg-packing";
 const SEEN = "gate-7kg-seen";
 const kg = (n: number) => `${n.toFixed(1)}kg`;
 
-export function Checker({ airline, bag, airlines, bags }: { airline: Airline; bag: Bag; airlines: Option[]; bags: Option[] }) {
-  const router = useRouter();
+export function Checker({ airline, bag }: { airline: Airline; bag: Bag }) {
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState<Bag["shape"] | null>(null);
   const ready = loaded === bag.shape;
@@ -65,16 +63,8 @@ export function Checker({ airline, bag, airlines, bags }: { airline: Airline; ba
   return (
     <>
       <div className="pick">
-        <label>타는 비행기
-          <select value={airline.slug} onChange={(e) => router.push(`/${e.target.value}/${bag.slug}`, { scroll: false })}>
-            {airlines.map((a) => <option key={a.slug} value={a.slug}>{a.name}</option>)}
-          </select>
-        </label>
-        <label>AI가 추천한 캐리어
-          <select value={bag.slug} onChange={(e) => router.push(`/${airline.slug}/${e.target.value}`, { scroll: false })}>
-            {bags.map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}
-          </select>
-        </label>
+        <Picker kind="airline" airline={airline} bag={bag} />
+        <Picker kind="bag" airline={airline} bag={bag} />
       </div>
       <div className="check">
         <div className="stage" ref={stage}>
@@ -113,6 +103,7 @@ export function Checker({ airline, bag, airlines, bags }: { airline: Airline; ba
             <dt>허용</dt><dd>{ruleText(airline)}</dd>
           </dl>
           {airline.note && <p className="note">{airline.note}</p>}
+          {bag.note && <p className="note">{bag.note}</p>}
         </div>
       </div>
 

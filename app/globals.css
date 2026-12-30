@@ -18,8 +18,16 @@ h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
 .lead h1 { font-size: clamp(1.55rem, 6.2vw, 2.7rem); line-height: 1.25; letter-spacing: -.03em; font-weight: 700; max-width: 21em; text-wrap: balance; }
 .lead p { color: var(--soft); margin-top: .5rem; max-width: 42em; }
 .pick { display: grid; grid-template-columns: 1fr; gap: 2px; background: var(--ink); border: 2px solid var(--ink); }
-.pick label { background: var(--sign); display: block; padding: .45rem .9rem .1rem; font-size: .82rem; font-weight: 500; }
-.pick select { display: block; width: 100%; min-height: 44px; border: 0; background: transparent; font-size: 1.12rem; font-weight: 700; margin-left: -4px; cursor: pointer; }
+.pick > button { background: var(--sign); border: 0; text-align: left; padding: .5rem .9rem .55rem; min-height: 64px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: .8rem; }
+.pick small { font-size: .82rem; font-weight: 500; grid-column: 1; } .pick b { font-size: 1.12rem; line-height: 1.3; grid-column: 1; }
+.pick i { grid-area: 1 / 2 / 3 / 3; font-style: normal; font-weight: 700; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
+.finder { width: min(560px, 100%); height: min(720px, 100dvh); max-width: none; max-height: none; margin: auto; padding: 0; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); overflow: hidden; }
+.finder[open] { display: flex; flex-direction: column; } .finder::backdrop { background: rgb(20 24 26 / .6); }
+.finder header { background: var(--sign); padding: .8rem 1rem 1rem; border-bottom: 2px solid var(--ink); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .3rem 1rem; }
+.finder h2 { font-size: 1.15rem; } .finder header button { min-height: 44px; border: 0; background: transparent; font-weight: 700; cursor: pointer; }
+.finder input { grid-column: 1 / -1; width: 100%; min-height: 48px; border: 2px solid var(--ink); background: #fff; padding: 0 .8rem; font-size: 1.05rem; border-radius: 0; }
+.found { overflow-y: auto; overscroll-behavior: contain; padding: 0 1rem 1.5rem; flex: 1; } .found h3 { font-size: .95rem; margin: 1.1rem 0 0; } .found .rows { margin-top: .4rem; } .found p { margin-top: 1.1rem; }
+.found [aria-current] { background: var(--wall); }
 .check { display: grid; background: var(--panel); border: 2px solid var(--ink); border-top: 0; }
 .stage { position: relative; height: 300px; background: #d3dada; overflow: hidden; }
 .stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; touch-action: pan-y; cursor: grab; }
