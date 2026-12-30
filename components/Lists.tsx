@@ -15,7 +15,7 @@ export function BagRows({ airline, rows }: { airline: Airline; rows: { bag: Bag;
             <b>{fullName(bag)}</b>
             <span className={`end ${canBoard(result) ? "yes" : "no"}`}>{statusText(result)}</span>
             <small>
-              {result.size?.over.length ? `${overText(result.size.over)} 초과` : result.verdict === "closed-only" ? "확장 지퍼를 열면 초과" : "규격 안"}
+              {result.size?.over.length ? `${overText(result.size.over)} 초과` : result.verdict === "closed-only" ? "확장 지퍼를 열면 초과" : "규격 안"}{canBoard(result) && bag.wheels === "unstated" && ", 바퀴 포함 여부 미표기"}
             </small>
           </Link>
         </li>

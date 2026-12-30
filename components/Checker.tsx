@@ -1,10 +1,13 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { checkSize, judge, type Airline, type Bag, type Dims } from "@/lib/fit";
 import { packing } from "@/lib/packing";
 import { headline, reason, ruleText } from "@/lib/words";
 import { Flat } from "./Flat";
+
+const Sizer = dynamic(() => import("./Sizer"), { ssr: false });
 
 type Option = { slug: string; name: string };
 const KEY = "gate-7kg-packing";
@@ -13,6 +16,7 @@ const kg = (n: number) => `${n.toFixed(1)}kg`;
 export function Checker({ airline, bag, airlines, bags }: { airline: Airline; bag: Bag; airlines: Option[]; bags: Option[] }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [ready, setReady] = useState(false);
   const [items, setItems] = useState(() => packing.map((p) => ({ ...p, count: 0 })));
 
   useEffect(() => {
@@ -60,11 +64,17 @@ export function Checker({ airline, bag, airlines, bags }: { airline: Airline; ba
       </div>
       <div className="check">
         <div className="stage">
-          {dims && <Flat dims={dims} box={box} />}
+          {dims && (
+            <>
+              <div style={{ opacity: ready ? 0 : 1 }}><Flat dims={dims} box={box} /></div>
+              <Sizer dims={dims} box={box} onReady={() => setReady(true)} />
+              <small>{!box && "세 변의 합으로만 재는 규정이라 틀이 없어요. "}모양은 예시, 크기는 실제 치수예요.{ready && " 돌려 볼 수 있어요."}</small>
+            </>
+          )}
         </div>
         <div className="answer">
           <div aria-live="polite">
-            <p className={`verdict ${size ? (size.fits ? "yes" : "no") : ""}`}>{headline(size, open)}</p>
+            <p className={`verdict ${size ? (size.fits ? "yes" : "no") : ""}`}>{headline(size, open, bag.wheels)}</p>
             <p className="why">{reason(size, bag.wheels)}</p>
           </div>
           {bag.expandedDepth !== null && (

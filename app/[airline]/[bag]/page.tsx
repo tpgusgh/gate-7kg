@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { airline, bag } = await find(params);
   const r = judge(bag, airline);
   const title = `${fullName(bag)}, ${airline.name} 기내 반입 될까`;
-  const description = `${headline(r.size, false)}. ${reason(r.size, bag.wheels)}${r.leftKg !== null ? ` 빈 가방을 빼면 짐은 ${Math.max(0, r.leftKg).toFixed(1)}kg까지예요.` : ""}`;
+  const description = `${headline(r.size, false, bag.wheels)}. ${reason(r.size, bag.wheels)}${r.leftKg !== null ? ` 빈 가방을 빼면 짐은 ${Math.max(0, r.leftKg).toFixed(1)}kg까지예요.` : ""}`;
   const url = `/${airline.slug}/${bag.slug}`;
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
 }
